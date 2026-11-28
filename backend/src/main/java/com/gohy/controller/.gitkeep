@@ -1,0 +1,2 @@
+# GoHy Digitals Controller Package
+# Controllers handle incoming HTTP requests (GET, POST, PUT, DELETE) and return HTTP responses.

@@ -1,0 +1,1097 @@
+/* ==========================================================================
+   GoHy Digitals — Custom Component Styles & Dynamic Theme Rules
+   Dark Mode & Light Mode Support
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. Navigation Bar
+   -------------------------------------------------------------------------- */
+.gohy-navbar {
+  background-color: var(--gohy-navbar-bg);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--gohy-border);
+  transition: background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+  z-index: 1030;
+}
+
+.brand-dot {
+  width: 10px;
+  height: 10px;
+  background-color: var(--gohy-accent);
+  border-radius: 50%;
+  display: inline-block;
+  box-shadow: 0 0 10px var(--gohy-accent);
+  transition: background-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.brand-text {
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: var(--gohy-text-primary);
+  letter-spacing: -0.5px;
+  transition: color 0.3s ease;
+}
+
+.brand-accent {
+  color: var(--gohy-accent);
+  transition: color 0.3s ease;
+}
+
+.custom-nav-link {
+  color: var(--gohy-nav-link) !important;
+  font-weight: 500;
+  font-size: 0.95rem;
+  padding: 8px 14px !important;
+  border-radius: 6px;
+  transition: color 0.2s ease, background-color 0.2s ease;
+}
+
+.custom-nav-link:hover,
+.custom-nav-link:focus {
+  color: var(--gohy-nav-link-hover) !important;
+  background-color: var(--gohy-nav-link-hover-bg);
+}
+
+/* Theme Switcher Button */
+.btn-theme-toggle {
+  background-color: var(--gohy-surface);
+  border: 1px solid var(--gohy-border);
+  color: var(--gohy-accent);
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.15rem;
+  padding: 0;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn-theme-toggle:hover {
+  background-color: var(--gohy-card-elevated);
+  border-color: var(--gohy-accent);
+  color: var(--gohy-accent);
+  transform: translateY(-1px);
+}
+
+.btn-theme-toggle:focus {
+  outline: none;
+  box-shadow: 0 0 0 2px var(--gohy-accent-glow);
+}
+
+/* Mobile Hamburger Toggler */
+.custom-toggler {
+  border: 1px solid var(--gohy-border);
+  padding: 6px 10px;
+  border-radius: 8px;
+  background-color: var(--gohy-surface);
+  color: var(--gohy-text-primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.custom-toggler i {
+  color: var(--gohy-text-primary);
+}
+
+.custom-toggler:focus {
+  box-shadow: 0 0 0 2px var(--gohy-accent-glow);
+  outline: none;
+}
+
+/* Mobile expanded menu card */
+@media (max-width: 991.98px) {
+  .navbar-collapse.show {
+    background-color: var(--gohy-surface);
+    border: 1px solid var(--gohy-border);
+    border-radius: 12px;
+    margin-top: 12px;
+    padding: 16px;
+    box-shadow: var(--gohy-shadow);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   2. Hero Section
+   -------------------------------------------------------------------------- */
+.hero-section {
+  padding-top: 150px;
+  padding-bottom: 90px;
+  background-color: var(--gohy-bg);
+  transition: background-color 0.3s ease;
+}
+
+/* Dynamic background accent glow */
+.hero-glow {
+  position: absolute;
+  top: 15%;
+  right: 15%;
+  width: 450px;
+  height: 450px;
+  background: radial-gradient(circle, var(--gohy-accent-glow) 0%, transparent 70%);
+  filter: blur(50px);
+  pointer-events: none;
+  z-index: 0;
+  transition: background 0.3s ease;
+}
+
+.hero-status-dot {
+  width: 8px;
+  height: 8px;
+  background-color: var(--gohy-accent);
+  border-radius: 50%;
+  box-shadow: 0 0 8px var(--gohy-accent);
+}
+
+.hero-title {
+  font-size: 3.25rem;
+  line-height: 1.15;
+  letter-spacing: -1px;
+  color: var(--gohy-text-primary);
+  transition: color 0.3s ease;
+}
+
+.text-accent-gradient {
+  background: linear-gradient(135deg, var(--gohy-accent) 0%, #FBBF24 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.text-accent {
+  color: var(--gohy-accent) !important;
+}
+
+.hero-subtitle {
+  font-size: 1.125rem;
+  line-height: 1.7;
+  max-width: 540px;
+  color: var(--gohy-text-secondary);
+  transition: color 0.3s ease;
+}
+
+.hero-features {
+  border-top: 1px solid var(--gohy-border);
+}
+
+.hero-feature-item {
+  color: var(--gohy-text-secondary);
+  transition: color 0.3s ease;
+}
+
+/* --------------------------------------------------------------------------
+   3. CSS-Based Web Development Code Window
+   -------------------------------------------------------------------------- */
+.code-window-wrapper {
+  max-width: 520px;
+  perspective: 1000px;
+}
+
+.code-window {
+  background-color: var(--gohy-code-bg);
+  border: 1px solid var(--gohy-code-border);
+  border-radius: 14px;
+  box-shadow: var(--gohy-shadow);
+  overflow: hidden;
+  transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.code-window:hover {
+  border-color: var(--gohy-accent);
+  transform: translateY(-3px);
+}
+
+.window-header {
+  background-color: var(--gohy-code-header);
+  border-bottom: 1px solid var(--gohy-code-border);
+}
+
+.window-title {
+  color: #E2E8F0;
+}
+
+.window-dot {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.dot-red {
+  background-color: #EF4444;
+}
+
+.dot-yellow {
+  background-color: #F59E0B;
+}
+
+.dot-green {
+  background-color: #10B981;
+}
+
+.window-body {
+  font-size: 0.88rem;
+  line-height: 1.6;
+  color: #F1F5F9;
+}
+
+/* Syntax Highlighting Colors */
+.code-keyword {
+  color: #F472B6; /* Pink */
+}
+
+.code-function {
+  color: #60A5FA; /* Blue */
+}
+
+.code-component {
+  color: var(--gohy-accent); /* Orange Brand Accent */
+}
+
+.code-prop {
+  color: #FBBF24; /* Amber */
+}
+
+.code-string {
+  color: #34D399; /* Mint */
+}
+
+.code-boolean {
+  color: #C084FC; /* Purple */
+}
+
+.text-code-comment {
+  color: var(--gohy-code-comment) !important;
+  font-style: italic;
+}
+
+/* Status / Terminal inside window */
+.terminal-pill {
+  background-color: var(--gohy-code-terminal);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.terminal-label {
+  color: #E2E8F0;
+}
+
+.terminal-subtext {
+  color: #94A3B8;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.extra-small {
+  font-size: 0.78rem;
+}
+
+/* Floating Badges */
+.floating-badge {
+  position: absolute;
+  background-color: var(--gohy-card);
+  border: 1px solid var(--gohy-border);
+  color: var(--gohy-text-primary);
+  padding: 8px 16px;
+  border-radius: 50px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  box-shadow: var(--gohy-shadow);
+  backdrop-filter: blur(8px);
+  animation: floatSlow 4s ease-in-out infinite alternate;
+  z-index: 5;
+  transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+}
+
+.badge-top-right {
+  top: -28px;
+  right: -10px;
+}
+
+.badge-bottom-left {
+  bottom: -20px;
+  left: -20px;
+  animation-delay: 2s;
+}
+
+@keyframes floatSlow {
+  0% {
+    transform: translateY(0px);
+  }
+  100% {
+    transform: translateY(-8px);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   4. Buttons & Badges (Brand Orange Accent)
+   -------------------------------------------------------------------------- */
+.btn-accent {
+  background-color: var(--gohy-accent);
+  color: #FFFFFF;
+  font-weight: 600;
+  border: 1px solid var(--gohy-accent);
+  border-radius: 8px;
+  padding: 10px 24px;
+  transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.btn-accent:hover {
+  background-color: var(--gohy-accent-hover);
+  border-color: var(--gohy-accent-hover);
+  color: #FFFFFF;
+  box-shadow: 0 0 20px var(--gohy-accent-glow);
+  transform: translateY(-2px);
+}
+
+.btn-outline-accent {
+  background-color: transparent;
+  color: var(--gohy-text-primary);
+  font-weight: 600;
+  border: 1px solid var(--gohy-border);
+  border-radius: 8px;
+  padding: 10px 24px;
+  transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.btn-outline-accent:hover {
+  background-color: var(--gohy-accent-subtle);
+  border-color: var(--gohy-accent);
+  color: var(--gohy-accent);
+  transform: translateY(-2px);
+}
+
+.badge-accent {
+  background-color: var(--gohy-accent-subtle);
+  color: var(--gohy-accent);
+  border: 1px solid var(--gohy-accent);
+  padding: 6px 14px;
+  border-radius: 50px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease;
+}
+
+/* --------------------------------------------------------------------------
+   5. Section Header Shared Styles
+   -------------------------------------------------------------------------- */
+.section-title {
+  color: var(--gohy-text-primary);
+  font-size: 2.25rem;
+  letter-spacing: -0.5px;
+  transition: color 0.3s ease;
+}
+
+.section-description {
+  color: var(--gohy-text-secondary);
+  font-size: 1.05rem;
+  line-height: 1.7;
+  transition: color 0.3s ease;
+}
+
+/* --------------------------------------------------------------------------
+   6. Why Choose Us Section & Feature Cards
+   -------------------------------------------------------------------------- */
+.features-section {
+  background-color: var(--gohy-bg);
+  border-top: 1px solid var(--gohy-border);
+  transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+
+.gohy-feature-card {
+  background-color: var(--gohy-card);
+  border: 1px solid var(--gohy-border);
+  box-shadow: var(--gohy-shadow-sm);
+  transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.gohy-feature-card:hover {
+  transform: translateY(-5px);
+  border-color: var(--gohy-accent);
+  box-shadow: var(--gohy-shadow);
+}
+
+.feature-icon-wrapper {
+  width: 58px;
+  height: 58px;
+  border-radius: 12px;
+  background-color: var(--gohy-accent-subtle);
+  border: 1px solid var(--gohy-accent-glow);
+  color: var(--gohy-accent);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.6rem;
+  transition: transform 0.3s ease, background-color 0.3s ease, color 0.3s ease;
+}
+
+.gohy-feature-card:hover .feature-icon-wrapper {
+  transform: scale(1.06);
+  background-color: var(--gohy-accent);
+  color: #FFFFFF;
+}
+
+.feature-card-title {
+  color: var(--gohy-text-primary);
+  transition: color 0.3s ease;
+}
+
+.feature-card-desc {
+  color: var(--gohy-text-secondary);
+  font-size: 0.96rem;
+  line-height: 1.65;
+  transition: color 0.3s ease;
+}
+
+/* --------------------------------------------------------------------------
+   7. Portfolio Section & Project Cards
+   -------------------------------------------------------------------------- */
+.portfolio-section {
+  background-color: var(--gohy-bg);
+  border-top: 1px solid var(--gohy-border);
+  transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+
+.portfolio-card {
+  background-color: var(--gohy-card);
+  border: 1px solid var(--gohy-border);
+  box-shadow: var(--gohy-shadow-sm);
+  transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.portfolio-card:hover {
+  transform: translateY(-5px);
+  border-color: var(--gohy-accent);
+  box-shadow: var(--gohy-shadow);
+}
+
+.portfolio-preview-frame {
+  background-color: var(--gohy-surface);
+  border-color: var(--gohy-border) !important;
+  transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+
+.portfolio-domain-pill {
+  background-color: var(--gohy-card);
+  color: var(--gohy-text-secondary);
+  border: 1px solid var(--gohy-border);
+  padding: 3px 10px;
+  border-radius: 50px;
+  font-size: 0.74rem;
+  transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease;
+}
+
+.portfolio-canvas {
+  background: linear-gradient(180deg, var(--gohy-card) 0%, var(--gohy-card-elevated) 100%);
+  border: 1px dashed var(--gohy-border);
+  transition: background 0.3s ease, border-color 0.3s ease;
+}
+
+.portfolio-category-pill {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--gohy-accent);
+  background-color: var(--gohy-accent-subtle);
+  border: 1px solid var(--gohy-accent-glow);
+  padding: 4px 10px;
+  border-radius: 6px;
+  display: inline-block;
+  transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease;
+}
+
+.portfolio-title {
+  color: var(--gohy-text-primary);
+  letter-spacing: -0.3px;
+  transition: color 0.3s ease;
+}
+
+.portfolio-desc {
+  color: var(--gohy-text-secondary);
+  font-size: 0.92rem;
+  line-height: 1.6;
+  transition: color 0.3s ease;
+}
+
+.portfolio-link {
+  color: var(--gohy-accent) !important;
+  transition: transform 0.2s ease, color 0.2s ease;
+}
+
+.portfolio-card:hover .portfolio-link {
+  transform: translateX(4px);
+  color: var(--gohy-accent-hover) !important;
+}
+
+/* --------------------------------------------------------------------------
+   8. Services Section & Service Cards
+   -------------------------------------------------------------------------- */
+.services-section {
+  background-color: var(--gohy-bg);
+  border-top: 1px solid var(--gohy-border);
+  transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+
+.service-card {
+  background-color: var(--gohy-card);
+  border: 1px solid var(--gohy-border);
+  box-shadow: var(--gohy-shadow-sm);
+  transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.service-card:hover {
+  transform: translateY(-5px);
+  border-color: var(--gohy-accent);
+  box-shadow: var(--gohy-shadow);
+}
+
+.service-icon-wrapper {
+  width: 58px;
+  height: 58px;
+  border-radius: 14px;
+  background-color: var(--gohy-accent-subtle);
+  border: 1px solid var(--gohy-accent-glow);
+  color: var(--gohy-accent);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.65rem;
+  transition: transform 0.3s ease, background-color 0.3s ease, color 0.3s ease;
+}
+
+.service-card:hover .service-icon-wrapper {
+  transform: scale(1.08);
+  background-color: var(--gohy-accent);
+  color: #FFFFFF;
+}
+
+.service-card-title {
+  color: var(--gohy-text-primary);
+  letter-spacing: -0.3px;
+  transition: color 0.3s ease;
+}
+
+.service-card-desc {
+  color: var(--gohy-text-secondary);
+  font-size: 0.96rem;
+  line-height: 1.65;
+  transition: color 0.3s ease;
+}
+
+.service-accent-bar {
+  width: 36px;
+  height: 3px;
+  background-color: var(--gohy-border);
+  border-radius: 2px;
+  transition: width 0.3s ease, background-color 0.3s ease;
+}
+
+.service-card:hover .service-accent-bar {
+  width: 60px;
+  background-color: var(--gohy-accent);
+}
+
+/* --------------------------------------------------------------------------
+   9. Technologies Section & Category Cards
+   -------------------------------------------------------------------------- */
+.tech-section {
+  background-color: var(--gohy-bg);
+  border-top: 1px solid var(--gohy-border);
+  transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+
+.gohy-tech-card {
+  background-color: var(--gohy-card);
+  border: 1px solid var(--gohy-border);
+  box-shadow: var(--gohy-shadow-sm);
+  transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.gohy-tech-card:hover {
+  transform: translateY(-5px);
+  border-color: var(--gohy-accent);
+  box-shadow: var(--gohy-shadow);
+}
+
+.tech-category-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  background-color: var(--gohy-accent-subtle);
+  border: 1px solid var(--gohy-accent-glow);
+  color: var(--gohy-accent);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.4rem;
+  transition: transform 0.3s ease, background-color 0.3s ease, color 0.3s ease;
+}
+
+.gohy-tech-card:hover .tech-category-icon {
+  transform: scale(1.08);
+  background-color: var(--gohy-accent);
+  color: #FFFFFF;
+}
+
+.tech-category-title {
+  color: var(--gohy-text-primary);
+  letter-spacing: -0.3px;
+  transition: color 0.3s ease;
+}
+
+.tech-category-desc {
+  color: var(--gohy-text-secondary);
+  line-height: 1.6;
+  transition: color 0.3s ease;
+}
+
+.tech-pill {
+  background-color: var(--gohy-surface);
+  color: var(--gohy-text-primary);
+  border: 1px solid var(--gohy-border);
+  padding: 5px 12px;
+  border-radius: 6px;
+  font-size: 0.82rem;
+  font-weight: 500;
+  letter-spacing: 0.2px;
+  display: inline-block;
+  transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.tech-pill:hover {
+  border-color: var(--gohy-accent);
+  color: var(--gohy-accent);
+  background-color: var(--gohy-card-elevated);
+  transform: translateY(-2px);
+}
+
+/* --------------------------------------------------------------------------
+   10. Testimonials Section & Cards
+   -------------------------------------------------------------------------- */
+.testimonials-section {
+  background-color: var(--gohy-bg);
+  border-top: 1px solid var(--gohy-border);
+  transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+
+.testimonial-card {
+  background-color: var(--gohy-card);
+  border: 1px solid var(--gohy-border);
+  box-shadow: var(--gohy-shadow-sm);
+  transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.testimonial-card:hover {
+  transform: translateY(-5px);
+  border-color: var(--gohy-accent);
+  box-shadow: var(--gohy-shadow);
+}
+
+.quote-icon {
+  color: var(--gohy-accent);
+  font-size: 2.2rem;
+  line-height: 1;
+  opacity: 0.85;
+}
+
+.testimonial-quote {
+  color: var(--gohy-text-secondary);
+  font-size: 0.95rem;
+  line-height: 1.7;
+  font-style: italic;
+  transition: color 0.3s ease;
+}
+
+.client-avatar {
+  width: 44px;
+  height: 44px;
+  background-color: var(--gohy-accent-subtle);
+  border: 1px solid var(--gohy-accent-glow);
+  color: var(--gohy-accent);
+  font-size: 0.92rem;
+  letter-spacing: 0.5px;
+  flex-shrink: 0;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.client-name {
+  color: var(--gohy-text-primary);
+  letter-spacing: -0.2px;
+  transition: color 0.3s ease;
+}
+
+/* --------------------------------------------------------------------------
+   11. Statistics & Trust Metrics Section & Cards
+   -------------------------------------------------------------------------- */
+.statistics-section {
+  background-color: var(--gohy-bg);
+  border-top: 1px solid var(--gohy-border);
+  transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+
+.stat-card {
+  background-color: var(--gohy-card);
+  border: 1px solid var(--gohy-border);
+  box-shadow: var(--gohy-shadow-sm);
+  transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.stat-card:hover {
+  transform: translateY(-5px);
+  border-color: var(--gohy-accent);
+  box-shadow: var(--gohy-shadow);
+}
+
+.stat-icon-wrapper {
+  width: 52px;
+  height: 52px;
+  border-radius: 12px;
+  background-color: var(--gohy-accent-subtle);
+  border: 1px solid var(--gohy-accent-glow);
+  color: var(--gohy-accent);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  transition: transform 0.3s ease, background-color 0.3s ease, color 0.3s ease;
+}
+
+.stat-card:hover .stat-icon-wrapper {
+  transform: scale(1.1);
+  background-color: var(--gohy-accent);
+  color: #FFFFFF;
+}
+
+.stat-value {
+  color: var(--gohy-accent) !important;
+  letter-spacing: -1px;
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+.stat-label {
+  color: var(--gohy-text-secondary);
+  font-size: 0.95rem;
+  transition: color 0.3s ease;
+}
+
+/* --------------------------------------------------------------------------
+   12. Contact Section & Forms
+   -------------------------------------------------------------------------- */
+.contact-section {
+  background-color: var(--gohy-bg);
+  border-top: 1px solid var(--gohy-border);
+  transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+
+.gohy-card {
+  background-color: var(--gohy-card);
+  border: 1px solid var(--gohy-border);
+  box-shadow: var(--gohy-shadow-sm);
+  color: var(--gohy-text-primary);
+  transition: background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.custom-input {
+  background-color: var(--gohy-surface) !important;
+  border: 1px solid var(--gohy-border) !important;
+  color: var(--gohy-text-primary) !important;
+  border-radius: 8px;
+  padding: 10px 14px;
+  font-size: 0.95rem;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.custom-input:focus {
+  border-color: var(--gohy-accent) !important;
+  box-shadow: 0 0 0 3px var(--gohy-accent-glow) !important;
+  outline: none;
+}
+
+.custom-input::placeholder {
+  color: var(--gohy-text-muted) !important;
+  opacity: 0.7;
+}
+
+.country-code-prefix {
+  background-color: var(--gohy-surface) !important;
+  border: 1px solid var(--gohy-border) !important;
+  color: var(--gohy-accent) !important;
+  font-weight: 600;
+  border-top-left-radius: 8px;
+  border-bottom-left-radius: 8px;
+}
+
+.contact-icon-box {
+  width: 46px;
+  height: 46px;
+  border-radius: 12px;
+  background-color: var(--gohy-accent-subtle);
+  border: 1px solid var(--gohy-accent-glow);
+  color: var(--gohy-accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.25rem;
+}
+
+.whatsapp-box {
+  background-color: rgba(37, 211, 102, 0.12) !important;
+  border-color: rgba(37, 211, 102, 0.3) !important;
+  color: #25D366 !important;
+}
+
+.contact-link {
+  color: var(--gohy-text-primary);
+  transition: color 0.2s ease;
+}
+
+.contact-link:hover {
+  color: var(--gohy-accent);
+}
+
+.contact-success-card {
+  background-color: var(--gohy-surface);
+  border: 1px solid var(--gohy-border);
+}
+
+/* --------------------------------------------------------------------------
+   13. Floating WhatsApp CTA Button
+   -------------------------------------------------------------------------- */
+.floating-whatsapp-btn {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background-color: #25D366;
+  color: #FFFFFF !important;
+  font-size: 1.85rem;
+  z-index: 1040;
+  box-shadow: 0 6px 20px rgba(37, 211, 102, 0.45);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  text-decoration: none;
+}
+
+.floating-whatsapp-btn:hover {
+  transform: scale(1.1);
+  box-shadow: 0 8px 25px rgba(37, 211, 102, 0.65);
+  color: #FFFFFF !important;
+}
+
+/* --------------------------------------------------------------------------
+   14. Consultation Modal Styles
+   -------------------------------------------------------------------------- */
+.custom-modal-backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(0, 0, 0, 0.75);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  z-index: 1050;
+}
+
+.custom-modal-dialog {
+  background-color: var(--gohy-card) !important;
+  border: 1px solid var(--gohy-border);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6) !important;
+  max-height: 90vh;
+  overflow-y: auto;
+  opacity: 1 !important;
+  z-index: 1060;
+  animation: slideUp 0.15s ease-out;
+}
+
+.btn-modal-close {
+  background: transparent;
+  border: none;
+  color: var(--gohy-text-secondary);
+  font-size: 1.25rem;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.btn-modal-close:hover {
+  background-color: var(--gohy-surface);
+  color: var(--gohy-text-primary);
+}
+
+@keyframes slideUp {
+  from {
+    transform: translateY(12px);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   15. Footer Section Styles
+   -------------------------------------------------------------------------- */
+.gohy-footer {
+  background-color: var(--gohy-surface);
+  border-top: 1px solid var(--gohy-border);
+  color: var(--gohy-text-secondary);
+  transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease;
+}
+
+.footer-heading {
+  color: var(--gohy-text-primary);
+  letter-spacing: 0.5px;
+  font-weight: 700;
+  transition: color 0.3s ease;
+}
+
+.footer-desc {
+  color: var(--gohy-text-secondary);
+  font-size: 0.93rem;
+  line-height: 1.65;
+  transition: color 0.3s ease;
+}
+
+.footer-border {
+  border-color: var(--gohy-border) !important;
+}
+
+.footer-link {
+  color: var(--gohy-text-secondary) !important;
+  text-decoration: none;
+  font-size: 0.93rem;
+  transition: color 0.2s ease, transform 0.2s ease;
+  display: inline-block;
+}
+
+.footer-link:hover {
+  color: var(--gohy-accent) !important;
+  transform: translateX(3px);
+}
+
+.footer-social-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background-color: var(--gohy-card);
+  border: 1px solid var(--gohy-border);
+  color: var(--gohy-text-secondary);
+  font-size: 1.15rem;
+  text-decoration: none;
+  transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease, transform 0.25s ease;
+}
+
+.footer-social-btn:hover {
+  background-color: var(--gohy-accent);
+  border-color: var(--gohy-accent);
+  color: #FFFFFF !important;
+  transform: translateY(-3px);
+}
+
+.footer-contact-icon {
+  color: var(--gohy-accent);
+  font-size: 1.1rem;
+}
+
+.footer-label {
+  font-size: 0.78rem;
+  color: var(--gohy-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.footer-text {
+  color: var(--gohy-text-primary);
+  font-size: 0.93rem;
+  transition: color 0.3s ease;
+}
+
+.footer-copyright {
+  color: var(--gohy-text-muted);
+  letter-spacing: 0.2px;
+  transition: color 0.3s ease;
+}
+
+/* --------------------------------------------------------------------------
+   16. Responsive Media Queries
+   -------------------------------------------------------------------------- */
+@media (max-width: 991.98px) {
+  .hero-section {
+    padding-top: 120px;
+    padding-bottom: 60px;
+  }
+
+  .hero-title {
+    font-size: 2.5rem;
+  }
+
+  .hero-subtitle {
+    font-size: 1rem;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .section-title {
+    font-size: 1.9rem;
+  }
+
+  .floating-badge {
+    display: none; /* Hide floating badges on medium/small viewports to prevent overflow */
+  }
+}
+
+@media (max-width: 575.98px) {
+  .hero-title {
+    font-size: 2rem;
+  }
+
+  .section-title {
+    font-size: 1.65rem;
+  }
+
+  .code-window-wrapper {
+    width: 100%;
+  }
+
+  .window-body {
+    font-size: 0.8rem;
+    padding: 16px !important;
+  }
+
+  .gohy-feature-card,
+  .portfolio-card,
+  .service-card,
+  .gohy-tech-card,
+  .testimonial-card,
+  .stat-card {
+    padding: 20px !important;
+  }
+
+  .floating-whatsapp-btn {
+    bottom: 18px;
+    right: 18px;
+    width: 50px;
+    height: 50px;
+    font-size: 1.6rem;
+  }
+
+  .gohy-footer {
+    padding-bottom: 60px !important;
+  }
+}

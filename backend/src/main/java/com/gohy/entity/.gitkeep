@@ -1,0 +1,2 @@
+# GoHy Digitals Entity Package
+# Entities map directly to MySQL database tables using JPA annotations (@Entity, @Table, @Id, @Column).

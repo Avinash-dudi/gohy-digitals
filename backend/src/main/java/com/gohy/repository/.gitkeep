@@ -1,0 +1,2 @@
+# GoHy Digitals Repository Package
+# Repositories extend JpaRepository to execute database queries via Spring Data JPA.

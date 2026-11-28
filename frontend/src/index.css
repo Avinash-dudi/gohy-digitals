@@ -1,0 +1,153 @@
+/* ==========================================================================
+   GoHy Digitals — Theme Design Tokens & Global Baseline
+   Dark Mode & Light Mode Implementation
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. Theme Variables
+   -------------------------------------------------------------------------- */
+
+/* Default / Dark Mode */
+:root,
+[data-theme="dark"] {
+  /* Approved Dark Mode Palette */
+  --gohy-bg: #0B1220;
+  --gohy-surface: #101827;
+  --gohy-card: #172235;
+  --gohy-card-elevated: #1F2D45;
+
+  /* Orange Brand Accent */
+  --gohy-accent: #FF9F43;
+  --gohy-accent-hover: #F28C28;
+  --gohy-accent-glow: rgba(255, 159, 67, 0.28);
+  --gohy-accent-subtle: rgba(255, 159, 67, 0.12);
+
+  /* Typography */
+  --gohy-text-primary: #FFFFFF;
+  --gohy-text-secondary: #AAB4C5;
+  --gohy-text-muted: #7888A0;
+
+  /* Borders & Dividers */
+  --gohy-border: #223147;
+  --gohy-border-light: rgba(255, 255, 255, 0.08);
+
+  /* Navbar */
+  --gohy-navbar-bg: rgba(16, 24, 39, 0.88);
+  --gohy-nav-link: #AAB4C5;
+  --gohy-nav-link-hover: #FFFFFF;
+  --gohy-nav-link-hover-bg: rgba(255, 255, 255, 0.06);
+
+  /* Code Window Visual */
+  --gohy-code-bg: #0D1524;
+  --gohy-code-header: #101827;
+  --gohy-code-terminal: #070B14;
+  --gohy-code-border: #223147;
+  --gohy-code-comment: #7888A0;
+
+  /* Shadows */
+  --gohy-shadow: 0 16px 36px rgba(0, 0, 0, 0.55);
+  --gohy-shadow-sm: 0 4px 15px rgba(0, 0, 0, 0.4);
+
+  color-scheme: dark;
+}
+
+/* Light Mode */
+[data-theme="light"] {
+  /* Approved Light Mode Palette */
+  --gohy-bg: #F8FAFC;
+  --gohy-surface: #FFFFFF;
+  --gohy-card: #FFFFFF;
+  --gohy-card-elevated: #F1F5F9;
+
+  /* Orange Brand Accent */
+  --gohy-accent: #F28C28;
+  --gohy-accent-hover: #D9771E;
+  --gohy-accent-glow: rgba(242, 140, 40, 0.25);
+  --gohy-accent-subtle: rgba(242, 140, 40, 0.12);
+
+  /* Typography */
+  --gohy-text-primary: #101827;
+  --gohy-text-secondary: #526075;
+  --gohy-text-muted: #7E8B9F;
+
+  /* Borders & Dividers */
+  --gohy-border: #E2E8F0;
+  --gohy-border-light: rgba(0, 0, 0, 0.06);
+
+  /* Navbar */
+  --gohy-navbar-bg: rgba(255, 255, 255, 0.92);
+  --gohy-nav-link: #526075;
+  --gohy-nav-link-hover: #101827;
+  --gohy-nav-link-hover-bg: rgba(16, 24, 39, 0.05);
+
+  /* Code Window Visual (Dark IDE aesthetic adapted for light surroundings) */
+  --gohy-code-bg: #0F172A;
+  --gohy-code-header: #1E293B;
+  --gohy-code-terminal: #0A0F1A;
+  --gohy-code-border: #CBD5E1;
+  --gohy-code-comment: #94A3B8;
+
+  /* Shadows */
+  --gohy-shadow: 0 16px 36px rgba(15, 23, 42, 0.08);
+  --gohy-shadow-sm: 0 4px 15px rgba(15, 23, 42, 0.05);
+
+  color-scheme: light;
+}
+
+/* --------------------------------------------------------------------------
+   2. Global Resets & Theme Transitions
+   -------------------------------------------------------------------------- */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--gohy-bg);
+  color: var(--gohy-text-primary);
+  font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Smooth transition for themeable containers */
+.app-container,
+.gohy-navbar,
+.gohy-card,
+.code-window,
+.floating-badge,
+.custom-nav-link,
+.btn,
+.terminal-pill {
+  transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Disable transitions if user requested reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+::selection {
+  background-color: var(--gohy-accent);
+  color: #FFFFFF;
+}
