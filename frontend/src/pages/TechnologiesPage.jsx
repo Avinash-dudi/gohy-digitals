@@ -47,14 +47,17 @@ export default function TechnologiesPage({ onOpenConsultation }) {
             .map((group, groupIdx) => (
               <div key={groupIdx} className="active-category-container">
                 <div className="text-center mb-4">
-                  <h2 className="h4 fw-bold">{group.category} Technologies</h2>
-                  <p className="text-secondary small">
-                    Verified tooling utilized across our client web platforms and production deployments.
+                  <div className="d-inline-flex align-items-center gap-2 mb-2">
+                    <i className={`bi ${group.icon || 'bi-stack'} text-accent fs-3`}></i>
+                    <h2 className="h4 fw-bold mb-0">{group.category}</h2>
+                  </div>
+                  <p className="text-secondary small max-w-650 mx-auto">
+                    {group.description || 'Verified tooling utilized across our client web platforms and production deployments.'}
                   </p>
                 </div>
 
                 <div className="row g-3">
-                  {group.technologies.map((tech, techIdx) => (
+                  {(group.skills || group.technologies || []).map((tech, techIdx) => (
                     <div key={techIdx} className="col-lg-3 col-md-4 col-sm-6">
                       <div className="gohy-card p-3 rounded-3 text-center h-100 d-flex flex-column align-items-center justify-content-center tech-card-item">
                         <div className="tech-icon-box mb-2">
