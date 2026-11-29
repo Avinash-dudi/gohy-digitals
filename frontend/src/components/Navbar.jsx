@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { NavLink, Link, useLocation } from 'react-router-dom';
 
 /**
@@ -14,7 +14,19 @@ export default function Navbar({ theme, toggleTheme, onOpenConsultation }) {
 
   const closeNav = () => {
     setIsNavCollapsed(true);
+    // Explicitly close any open Bootstrap dropdown menus upon navigation
+    if (typeof document !== 'undefined') {
+      const openDropdowns = document.querySelectorAll('.dropdown-menu.show');
+      openDropdowns.forEach((menu) => menu.classList.remove('show'));
+      const openToggles = document.querySelectorAll('.dropdown-toggle[aria-expanded="true"]');
+      openToggles.forEach((btn) => btn.setAttribute('aria-expanded', 'false'));
+    }
   };
+
+  // Close dropdowns on route changes
+  useEffect(() => {
+    closeNav();
+  }, [location.pathname]);
 
   const isDark = theme === 'dark';
   const toggleLabel = isDark ? 'Switch to light mode' : 'Switch to dark mode';

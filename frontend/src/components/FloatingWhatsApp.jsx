@@ -13,7 +13,7 @@ import React from 'react';
  */
 function FloatingWhatsApp() {
   const verifiedWhatsappUrl =
-    'https://wa.me/917799574077?text=Hi!%20I%27m%20interested%20in%20GoHy%20Digitals%20web%20development%20and%20digital%20marketing%20services.';
+    'https://wa.me/919618790401?text=Hi!%20I%27m%20interested%20in%20GoHy%20Digitals%20web%20development%20and%20digital%20marketing%20services.';
 
   return (
     <a
