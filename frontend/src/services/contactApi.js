@@ -1,26 +1,23 @@
 /**
- * Contact API Service — Handles HTTP communication with the Spring Boot backend
+ * Contact API Service — Handles HTTP communication with the backend
  *
- * Beginner Full-Stack Concepts:
- * 1. Separation of Concerns:
- *    - Network communication logic (fetch options, endpoints, HTTP status parsing) is
- *      encapsulated in this service utility, keeping React UI components clean and focused on rendering.
+ * Environment & Production Resilience:
+ * 1. Configurable Endpoint:
+ *    - Uses `import.meta.env.VITE_API_BASE_URL` if defined (e.g., https://api.gohydigital.com or Railway/Render URL).
+ *    - Falls back to relative '/api/contact' for local dev with Vite proxy.
+ *    - If no backend is configured or reachable, returns isServerUnavailable=true gracefully.
  *
- * 2. Native fetch() API:
- *    - Uses standard modern browser fetch() with no third-party libraries (like Axios).
- *    - Sends standard HTTP POST requests with 'Content-Type: application/json'.
- *
- * 3. Graceful Error Handling:
- *    - HTTP 201 Created: The backend successfully persisted the enquiry to the database.
- *    - HTTP 400 Bad Request: Backend validation failed; returns field-specific error messages.
- *    - Network Error / 5xx: Handles server unavailable errors gracefully without crashing the UI,
- *      allowing the component to activate a WhatsApp handoff fallback.
+ * 2. WhatsApp Standby Fallback:
+ *    - If the backend is unavailable or not deployed, the form immediately presents
+ *      a direct prefilled WhatsApp inquiry action, guaranteeing zero lead loss.
  */
 
-const API_BASE_URL = '/api/contact';
+const API_BASE_URL = import.meta.env.VITE_API_BASE_URL
+  ? `${import.meta.env.VITE_API_BASE_URL.replace(/\/+$/, '')}/api/contact`
+  : '/api/contact';
 
 /**
- * Submits contact enquiry payload to the Spring Boot backend.
+ * Submits contact enquiry payload.
  *
  * @param {Object} enquiryData - { name: string, phone: string, message: string }
  * @returns {Promise<Object>} Standardized outcome object:
@@ -34,6 +31,9 @@ const API_BASE_URL = '/api/contact';
  */
 export async function submitContactEnquiry(enquiryData) {
   try {
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), 6000); // 6s timeout for fast fallback
+
     const response = await fetch(API_BASE_URL, {
       method: 'POST',
       headers: {
@@ -45,7 +45,10 @@ export async function submitContactEnquiry(enquiryData) {
         phone: enquiryData.phone.trim(),
         message: enquiryData.message.trim(),
       }),
+      signal: controller.signal,
     });
+
+    clearTimeout(timeoutId);
 
     // Check if the response contains JSON
     const contentType = response.headers.get('content-type');
@@ -63,7 +66,7 @@ export async function submitContactEnquiry(enquiryData) {
       };
     }
 
-    // HTTP 400 Bad Request — Server-side bean validation failure
+    // HTTP 400 Bad Request — Server-side validation failure
     if (response.status === 400) {
       return {
         success: false,
@@ -74,22 +77,22 @@ export async function submitContactEnquiry(enquiryData) {
       };
     }
 
-    // Other HTTP errors (500, 502, 503, 404, etc.)
+    // Other HTTP errors (404, 500, 502, 503, etc.)
     return {
       success: false,
       isServerUnavailable: true,
       data: null,
       errors: {},
-      message: responseData?.message || `Server returned error status (${response.status}).`,
+      message: responseData?.message || 'Online submission is temporarily unavailable. Please connect via WhatsApp or Phone.',
     };
   } catch (error) {
-    // Network failure (e.g. backend server is not running or proxy refused connection)
+    // Network failure, abort timeout, or backend not deployed
     return {
       success: false,
       isServerUnavailable: true,
       data: null,
       errors: {},
-      message: 'Unable to reach the backend server. Direct online submission is temporarily unavailable.',
+      message: 'Direct online submission is temporarily unavailable. Please connect with our team directly via WhatsApp.',
     };
   }
 }

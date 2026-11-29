@@ -1,6 +1,6 @@
 /* ==========================================================================
    GoHy Digitals — Theme Design Tokens & Global Baseline
-   Dark Mode & Light Mode Implementation
+   Strict Emerald Brand Identity (#0EAD69) & Dark / Light Mode Support
    ========================================================================== */
 
 /* --------------------------------------------------------------------------
@@ -10,43 +10,50 @@
 /* Default / Dark Mode */
 :root,
 [data-theme="dark"] {
-  /* Approved Dark Mode Palette */
-  --gohy-bg: #0B1220;
-  --gohy-surface: #101827;
-  --gohy-card: #172235;
-  --gohy-card-elevated: #1F2D45;
+  /* Approved Original Dark Mode Palette */
+  --gohy-bg: #050505;
+  --gohy-surface: #0E121A;
+  --gohy-card: #131A26;
+  --gohy-card-elevated: #1A2436;
 
-  /* Orange Brand Accent */
-  --gohy-accent: #FF9F43;
-  --gohy-accent-hover: #F28C28;
-  --gohy-accent-glow: rgba(255, 159, 67, 0.28);
-  --gohy-accent-subtle: rgba(255, 159, 67, 0.12);
+  /* Original Emerald Brand Accent */
+  --gohy-accent: #0EAD69;
+  --gohy-accent-hover: #0A7D43;
+  --gohy-accent-glow: rgba(14, 173, 105, 0.35);
+  --gohy-accent-subtle: rgba(14, 173, 105, 0.12);
+
+  /* Secondary & WhatsApp Brand Accent */
+  --gohy-whatsapp: #25D366;
+  --gohy-whatsapp-hover: #128C7E;
 
   /* Typography */
   --gohy-text-primary: #FFFFFF;
-  --gohy-text-secondary: #AAB4C5;
-  --gohy-text-muted: #7888A0;
+  --gohy-text-secondary: #94A3B8;
+  --gohy-text-muted: #64748B;
 
   /* Borders & Dividers */
-  --gohy-border: #223147;
+  --gohy-border: #1E293B;
   --gohy-border-light: rgba(255, 255, 255, 0.08);
+  --gohy-border-focus: rgba(14, 173, 105, 0.5);
 
   /* Navbar */
-  --gohy-navbar-bg: rgba(16, 24, 39, 0.88);
-  --gohy-nav-link: #AAB4C5;
-  --gohy-nav-link-hover: #FFFFFF;
-  --gohy-nav-link-hover-bg: rgba(255, 255, 255, 0.06);
+  --gohy-navbar-bg: rgba(5, 5, 5, 0.88);
+  --gohy-nav-link: #CBD5E1;
+  --gohy-nav-link-hover: #0EAD69;
+  --gohy-nav-link-active: #0EAD69;
+  --gohy-nav-link-hover-bg: rgba(14, 173, 105, 0.08);
 
   /* Code Window Visual */
-  --gohy-code-bg: #0D1524;
-  --gohy-code-header: #101827;
-  --gohy-code-terminal: #070B14;
-  --gohy-code-border: #223147;
-  --gohy-code-comment: #7888A0;
+  --gohy-code-bg: #0B0E14;
+  --gohy-code-header: #0F1522;
+  --gohy-code-terminal: #07090E;
+  --gohy-code-border: #1E293B;
+  --gohy-code-comment: #64748B;
 
   /* Shadows */
   --gohy-shadow: 0 16px 36px rgba(0, 0, 0, 0.55);
   --gohy-shadow-sm: 0 4px 15px rgba(0, 0, 0, 0.4);
+  --gohy-shadow-glow: 0 0 25px rgba(14, 173, 105, 0.2);
 
   color-scheme: dark;
 }
@@ -59,28 +66,34 @@
   --gohy-card: #FFFFFF;
   --gohy-card-elevated: #F1F5F9;
 
-  /* Orange Brand Accent */
-  --gohy-accent: #F28C28;
-  --gohy-accent-hover: #D9771E;
-  --gohy-accent-glow: rgba(242, 140, 40, 0.25);
-  --gohy-accent-subtle: rgba(242, 140, 40, 0.12);
+  /* Emerald Brand Accent */
+  --gohy-accent: #0EAD69;
+  --gohy-accent-hover: #0A7D43;
+  --gohy-accent-glow: rgba(14, 173, 105, 0.25);
+  --gohy-accent-subtle: rgba(14, 173, 105, 0.1);
+
+  /* WhatsApp Brand Accent */
+  --gohy-whatsapp: #25D366;
+  --gohy-whatsapp-hover: #128C7E;
 
   /* Typography */
-  --gohy-text-primary: #101827;
-  --gohy-text-secondary: #526075;
-  --gohy-text-muted: #7E8B9F;
+  --gohy-text-primary: #0F172A;
+  --gohy-text-secondary: #475569;
+  --gohy-text-muted: #64748B;
 
   /* Borders & Dividers */
   --gohy-border: #E2E8F0;
   --gohy-border-light: rgba(0, 0, 0, 0.06);
+  --gohy-border-focus: rgba(14, 173, 105, 0.5);
 
   /* Navbar */
   --gohy-navbar-bg: rgba(255, 255, 255, 0.92);
-  --gohy-nav-link: #526075;
-  --gohy-nav-link-hover: #101827;
-  --gohy-nav-link-hover-bg: rgba(16, 24, 39, 0.05);
+  --gohy-nav-link: #475569;
+  --gohy-nav-link-hover: #0EAD69;
+  --gohy-nav-link-active: #0EAD69;
+  --gohy-nav-link-hover-bg: rgba(14, 173, 105, 0.06);
 
-  /* Code Window Visual (Dark IDE aesthetic adapted for light surroundings) */
+  /* Code Window Visual */
   --gohy-code-bg: #0F172A;
   --gohy-code-header: #1E293B;
   --gohy-code-terminal: #0A0F1A;
@@ -90,12 +103,13 @@
   /* Shadows */
   --gohy-shadow: 0 16px 36px rgba(15, 23, 42, 0.08);
   --gohy-shadow-sm: 0 4px 15px rgba(15, 23, 42, 0.05);
+  --gohy-shadow-glow: 0 0 20px rgba(14, 173, 105, 0.15);
 
   color-scheme: light;
 }
 
 /* --------------------------------------------------------------------------
-   2. Global Resets & Theme Transitions
+   2. Global Resets & Theme Baseline
    -------------------------------------------------------------------------- */
 * {
   box-sizing: border-box;
@@ -111,7 +125,16 @@ body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overflow-x: hidden;
+  width: 100%;
+  max-width: 100vw;
   transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.app-container,
+.main-content,
+main,
+section {
+  overflow-x: clip;
 }
 
 /* Smooth transition for themeable containers */

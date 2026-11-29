@@ -1,4 +1,5 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 
 /**
  * Hero Component — Dark & Light Theme Adaptive
@@ -48,9 +49,9 @@ function Hero({ onOpenConsultation }) {
               >
                 <i className="bi bi-chat-dots-fill"></i> Free Consultation
               </button>
-              <a href="#portfolio" className="btn btn-outline-accent btn-lg px-4 py-3">
-                <i className="bi bi-arrow-down-right"></i> Our Work
-              </a>
+              <Link to="/portfolio" className="btn btn-outline-accent btn-lg px-4 py-3">
+                <i className="bi bi-briefcase me-1"></i> Our Work
+              </Link>
             </div>
 
             {/* Trust Highlights Row */}

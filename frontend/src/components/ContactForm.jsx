@@ -99,7 +99,7 @@ function ContactForm({ formId = 'contact', onSubmitted }) {
 
     // Prepare prefilled WhatsApp URL for the visitor as a standby fallback
     const prefilledText = `Hi GoHy Digitals! I would like to enquire about your services.\n\n*Name:* ${formData.name.trim()}\n*Phone:* ${formData.phone.trim()}\n*Message:* ${formData.message.trim()}`;
-    const generatedUrl = `https://wa.me/917799574077?text=${encodeURIComponent(prefilledText)}`;
+    const generatedUrl = `https://wa.me/919618790401?text=${encodeURIComponent(prefilledText)}`;
     setWhatsappUrl(generatedUrl);
 
     // Enter loading state to prevent duplicate submissions

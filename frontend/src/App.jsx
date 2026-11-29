@@ -1,98 +1,103 @@
 import React, { useState, useEffect } from 'react';
-import Navbar from './components/Navbar.jsx';
-import Hero from './components/Hero.jsx';
-import WhyChooseUs from './components/WhyChooseUs.jsx';
-import Portfolio from './components/Portfolio.jsx';
-import Services from './components/Services.jsx';
-import TechStack from './components/TechStack.jsx';
-import Testimonials from './components/Testimonials.jsx';
-import Statistics from './components/Statistics.jsx';
-import ContactSection from './components/ContactSection.jsx';
-import Footer from './components/Footer.jsx';
-import ConsultationModal from './components/ConsultationModal.jsx';
-import FloatingWhatsApp from './components/FloatingWhatsApp.jsx';
+import { Routes, Route } from 'react-router-dom';
+import Navbar from './components/Navbar';
+import Footer from './components/Footer';
+import FloatingWhatsApp from './components/FloatingWhatsApp';
+import ConsultationModal from './components/ConsultationModal';
+import ScrollToTop from './components/ScrollToTop';
+
+// Page Views
+import HomePage from './pages/HomePage';
+import AboutPage from './pages/AboutPage';
+import DigitalMarketingPage from './pages/DigitalMarketingPage';
+import WebServicesPage from './pages/WebServicesPage';
+import PortfolioPage from './pages/PortfolioPage';
+import TechnologiesPage from './pages/TechnologiesPage';
+import ContactPage from './pages/ContactPage';
+import ServiceDetailPage from './pages/ServiceDetailPage';
+import NotFoundPage from './pages/NotFoundPage';
+
+import './App.css';
 
 /**
- * App Component — Phase 2D (Task 1: Contact Section & WhatsApp)
- *
- * Beginner React Concepts:
- * 1. Global Modal State:
- *    - `isModalOpen` is managed in App.jsx and passed to ConsultationModal.
- *    - The `openModal` function is passed as a prop (`onOpenConsultation`) to both
- *      Navbar and Hero so clicking "Free Consultation" triggers the modal from anywhere.
- * 2. Complete Section Layout:
- *    - Sequential rendering of all verified agency sections.
- * 3. Fixed Accessibility Utilities:
- *    - Floating WhatsApp button pinned to the viewport.
+ * Root App Component
+ * Provides Theme Switching, Global Consultation Modal State,
+ * Scroll-To-Top on Navigation, and React Router multi-page architecture.
  */
 function App() {
-  // Theme state persisted in localStorage
   const [theme, setTheme] = useState(() => {
-    const savedTheme = localStorage.getItem('gohy-theme');
-    return savedTheme === 'light' ? 'light' : 'dark';
+    return localStorage.getItem('gohy-theme') || 'dark';
   });
 
-  // Modal open/close state
-  const [isModalOpen, setIsModalOpen] = useState(false);
+  const [isConsultationOpen, setIsConsultationOpen] = useState(false);
 
-  const openModal = () => setIsModalOpen(true);
-  const closeModal = () => setIsModalOpen(false);
-
-  // Synchronize <html> data-theme attribute and localStorage
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme);
     localStorage.setItem('gohy-theme', theme);
   }, [theme]);
 
-  // Handler to toggle between 'dark' and 'light'
   const toggleTheme = () => {
     setTheme((prevTheme) => (prevTheme === 'dark' ? 'light' : 'dark'));
   };
 
+  const openConsultation = () => setIsConsultationOpen(true);
+  const closeConsultation = () => setIsConsultationOpen(false);
+
   return (
-    <div className="app-container min-vh-100">
-      {/* 1. Fixed Navigation Bar with Theme Switcher & Modal Trigger */}
+    <div className="app-container d-flex flex-column min-vh-100">
+      {/* Auto-scroll to top on route change */}
+      <ScrollToTop />
+
+      {/* Global Navigation Bar */}
       <Navbar
         theme={theme}
         toggleTheme={toggleTheme}
-        onOpenConsultation={openModal}
+        onOpenConsultation={openConsultation}
       />
 
-      {/* 2. Main Page Content */}
-      <main>
-        {/* Hero Section */}
-        <Hero onOpenConsultation={openModal} />
+      {/* Main Multi-Page Route Outlet */}
+      <main className="main-content flex-grow-1 pt-5">
+        <Routes>
+          {/* 1. Home */}
+          <Route path="/" element={<HomePage onOpenConsultation={openConsultation} />} />
 
-        {/* Why Choose Us Section (#features) */}
-        <WhyChooseUs />
+          {/* 2. About Us */}
+          <Route path="/about" element={<AboutPage onOpenConsultation={openConsultation} />} />
 
-        {/* Portfolio Section (#portfolio) */}
-        <Portfolio />
+          {/* 3. Digital Marketing Services */}
+          <Route path="/digital-marketing" element={<DigitalMarketingPage onOpenConsultation={openConsultation} />} />
 
-        {/* Services Section (#services) */}
-        <Services />
+          {/* 4. Web Development Services */}
+          <Route path="/web-services" element={<WebServicesPage onOpenConsultation={openConsultation} />} />
 
-        {/* Technologies Section (#technologies) */}
-        <TechStack />
+          {/* 5. Our Work / Portfolio */}
+          <Route path="/portfolio" element={<PortfolioPage onOpenConsultation={openConsultation} />} />
 
-        {/* Testimonials Section (#testimonials) */}
-        <Testimonials />
+          {/* 6. Technologies */}
+          <Route path="/technologies" element={<TechnologiesPage onOpenConsultation={openConsultation} />} />
 
-        {/* Statistics & Trust Metrics Section (#statistics) */}
-        <Statistics />
+          {/* 7. Contact Us */}
+          <Route path="/contact" element={<ContactPage />} />
 
-        {/* Contact Section (#contact) */}
-        <ContactSection />
+          {/* 8 - 14. Individual Dedicated Service Detail Pages */}
+          <Route path="/services/:serviceSlug" element={<ServiceDetailPage onOpenConsultation={openConsultation} />} />
+
+          {/* 404 Fallback */}
+          <Route path="*" element={<NotFoundPage />} />
+        </Routes>
       </main>
 
-      {/* 3. Footer Section */}
-      <Footer />
+      {/* Global Footer */}
+      <Footer onOpenConsultation={openConsultation} />
 
-      {/* 4. Free Consultation Modal */}
-      <ConsultationModal isOpen={isModalOpen} onClose={closeModal} />
-
-      {/* 4. Floating WhatsApp CTA Button */}
+      {/* Floating WhatsApp Quick Action Button (+91 96187 90401) */}
       <FloatingWhatsApp />
+
+      {/* Global Consultation Modal (Preserving full functional logic) */}
+      <ConsultationModal
+        isOpen={isConsultationOpen}
+        onClose={closeConsultation}
+      />
     </div>
   );
 }

@@ -1,19 +1,10 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 import { servicesData } from '../data/servicesData.js';
 
 /**
  * Services Component — 6 Core Digital Agency Offerings
- *
- * Beginner React Concepts:
- * 1. Data-Driven Component Architecture:
- *    - All service content is imported from `servicesData.js` and rendered via `Array.map()`.
- * 2. Bootstrap 5 12-Column Responsive Grid:
- *    - `col-lg-4`: 3 cards per row on desktop (≥ 992px)
- *    - `col-md-6`: 2 cards per row on tablet (≥ 768px)
- *    - `col-12`: 1 card per row on mobile (< 768px)
- *    - `h-100`: Guarantees all cards in a row have identical matching heights.
- * 3. Section Anchor ID:
- *    - `id="services"` links directly to the "Services" anchor in the Navbar.
+ * Provides direct multi-page links to each individual service detail page
  */
 function Services() {
   return (
@@ -36,28 +27,37 @@ function Services() {
           </p>
         </div>
 
-        {/* 6 Services Responsive Grid (3 Desktop, 2 Tablet, 1 Mobile) */}
+        {/* 6 Services Responsive Grid */}
         <div className="row g-4">
           {servicesData.map((service) => (
             <div className="col-lg-4 col-md-6 col-12" key={service.id}>
-              <div className="service-card h-100 p-4 p-xl-5 rounded-4 d-flex flex-column position-relative">
-                {/* Service Icon */}
-                <div className="service-icon-wrapper mb-4">
-                  <i className={`bi ${service.icon}`}></i>
+              <div className="service-card h-100 p-4 p-xl-5 rounded-4 d-flex flex-column justify-content-between position-relative">
+                <div>
+                  {/* Service Icon */}
+                  <div className="service-icon-wrapper mb-4">
+                    <i className={`bi ${service.icon}`}></i>
+                  </div>
+
+                  {/* Service Title */}
+                  <h3 className="service-card-title fw-bold fs-4 mb-3">
+                    {service.title}
+                  </h3>
+
+                  {/* Service Description */}
+                  <p className="service-card-desc mb-3">
+                    {service.description}
+                  </p>
                 </div>
 
-                {/* Service Title */}
-                <h3 className="service-card-title fw-bold fs-4 mb-3">
-                  {service.title}
-                </h3>
-
-                {/* Service Description */}
-                <p className="service-card-desc mb-0 flex-grow-1">
-                  {service.description}
-                </p>
-
-                {/* Subtle Decorative Accent Highlight */}
-                <div className="service-accent-bar mt-4"></div>
+                <div>
+                  <Link
+                    to={service.path}
+                    className="btn btn-outline-success btn-sm rounded-pill fw-semibold mt-2"
+                  >
+                    View Service Details <i className="bi bi-arrow-right ms-1"></i>
+                  </Link>
+                  <div className="service-accent-bar mt-4"></div>
+                </div>
               </div>
             </div>
           ))}

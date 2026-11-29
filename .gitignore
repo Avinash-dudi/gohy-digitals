@@ -12,6 +12,9 @@ Thumbs.db
 .vscode/
 *.iml
 *.ps1
+.settings/
+.project
+.classpath
 
 # Node / Frontend Build
 frontend/node_modules/
@@ -21,11 +24,16 @@ frontend/*.log
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
+frontend/.vercel/
+.vercel/
 
 # Java / Maven Backend Build
 backend/target/
 backend/*.log
 backend/.flattened-pom.xml
+backend/.settings/
+backend/.project
+backend/.classpath
 
 # Environment & Secrets
 .env
