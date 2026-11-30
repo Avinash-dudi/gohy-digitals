@@ -1114,6 +1114,8 @@
   border: 1px solid var(--gohy-border);
   border-radius: 12px;
   padding: 8px;
+  min-width: 260px;
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.45);
 }
 
 .gohy-dropdown-menu .dropdown-item {

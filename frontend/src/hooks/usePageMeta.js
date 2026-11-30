@@ -7,7 +7,8 @@ import { useEffect } from 'react';
 export function usePageMeta(title, description) {
   useEffect(() => {
     if (title) {
-      document.title = `${title} | GoHy Digitals`;
+      const cleanTitle = title.replace(/\s*\|\s*GoHy Digitals$/i, '').trim();
+      document.title = `${cleanTitle} | GoHy Digitals`;
     }
 
     if (description) {

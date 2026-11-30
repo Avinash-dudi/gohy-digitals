@@ -90,7 +90,7 @@ export default function TechnologiesPage({ onOpenConsultation }) {
                 <div className="d-flex flex-column gap-2">
                   <div className="d-flex align-items-center gap-2 small">
                     <i className="bi bi-lightning-charge-fill text-accent"></i>
-                    <span>Sub-second page speeds and optimized Core Web Vitals</span>
+                    <span>Optimized page speeds and tuned Core Web Vitals</span>
                   </div>
                   <div className="d-flex align-items-center gap-2 small">
                     <i className="bi bi-shield-check text-accent"></i>

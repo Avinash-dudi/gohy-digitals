@@ -66,12 +66,14 @@ function App() {
 
           {/* 3. Digital Marketing Services */}
           <Route path="/digital-marketing" element={<DigitalMarketingPage onOpenConsultation={openConsultation} />} />
+          <Route path="/digital-marketing-services" element={<DigitalMarketingPage onOpenConsultation={openConsultation} />} />
 
           {/* 4. Web Development Services */}
           <Route path="/web-services" element={<WebServicesPage onOpenConsultation={openConsultation} />} />
 
           {/* 5. Our Work / Portfolio */}
           <Route path="/portfolio" element={<PortfolioPage onOpenConsultation={openConsultation} />} />
+          <Route path="/work" element={<PortfolioPage onOpenConsultation={openConsultation} />} />
 
           {/* 6. Technologies */}
           <Route path="/technologies" element={<TechnologiesPage onOpenConsultation={openConsultation} />} />

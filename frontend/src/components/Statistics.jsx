@@ -1,43 +1,65 @@
 import React from 'react';
-import { statisticsData } from '../data/statisticsData.js';
 
 /**
- * Statistics Component — 4 Verified Agency Metrics
- *
- * Beginner React Concepts:
- * 1. Declarative List Rendering:
- *    - `statisticsData.map()` iterates over our array of 4 metrics and generates
- *      an identical, responsive stat card for each item.
- * 2. Bootstrap 5 Responsive Grid:
- *    - `col-lg-3`: 4 cards across a single horizontal row on desktop (12 / 3 = 4).
- *    - `col-sm-6`: 2 cards per row on tablets/small screens (12 / 6 = 2).
- *    - `col-12`: 1 card per row on narrow mobile phones.
- * 3. Section ID:
- *    - `id="statistics"` identifies the section in the document outline.
+ * Agency Commitments & Strategic Standards — Inspired by Jathin Media
+ * Replaces fabricated numbers with genuine operational commitments and technical benchmarks.
  */
-function Statistics() {
+export default function Statistics() {
+  const commitments = [
+    {
+      id: 1,
+      title: 'Strategy First',
+      badge: 'Intent Driven',
+      description: 'Zero ad waste. We conduct exhaustive market research before launching a single campaign.',
+      icon: 'bi-bullseye'
+    },
+    {
+      id: 2,
+      title: 'Technical Excellence',
+      badge: 'Lighthouse 95+',
+      description: 'Websites engineered for fast loading speeds, seamless responsiveness, and search visibility.',
+      icon: 'bi-speedometer2'
+    },
+    {
+      id: 3,
+      title: 'Attribution & Transparency',
+      badge: 'Real-time ROI',
+      description: 'Comprehensive GA4 and conversion tagging so you know exact cost per acquisition.',
+      icon: 'bi-graph-up-arrow'
+    },
+    {
+      id: 4,
+      title: '100% Client Ownership',
+      badge: 'No Lock-in',
+      description: 'You own your ad accounts, codebase, domain, and creative assets directly from day one.',
+      icon: 'bi-shield-check'
+    }
+  ];
+
   return (
-    <section id="statistics" className="py-5 statistics-section position-relative">
-      <div className="container py-3">
-        {/* Responsive 4-Column Metrics Grid */}
+    <section className="py-5 position-relative border-top border-bottom" style={{ backgroundColor: 'var(--gohy-surface)', borderColor: 'var(--gohy-border)' }}>
+      <div className="container py-2">
         <div className="row g-4">
-          {statisticsData.map((stat) => (
-            <div className="col-lg-3 col-sm-6 col-12" key={stat.id}>
-              <div className="stat-card h-100 p-4 rounded-4 text-center d-flex flex-column align-items-center justify-content-center position-relative">
-                {/* Metric Icon */}
-                <div className="stat-icon-wrapper mb-3">
-                  <i className={`bi ${stat.icon}`}></i>
+          {commitments.map((item) => (
+            <div className="col-lg-3 col-sm-6" key={item.id}>
+              <div className="p-4 rounded-4 h-100 d-flex flex-column justify-content-between"
+                   style={{ backgroundColor: 'var(--gohy-card)', border: '1px solid var(--gohy-border)' }}>
+                <div>
+                  <div className="d-flex justify-content-between align-items-center mb-3">
+                    <div className="feature-icon-wrapper" style={{ width: '44px', height: '44px' }}>
+                      <i className={`bi ${item.icon} fs-5`} style={{ color: 'var(--gohy-accent)' }}></i>
+                    </div>
+                    <span className="badge rounded-pill px-2 py-1 small" style={{ backgroundColor: 'var(--gohy-surface)', color: 'var(--gohy-accent)', fontSize: '0.72rem' }}>
+                      {item.badge}
+                    </span>
+                  </div>
+                  <h4 className="h6 fw-bold mb-2" style={{ fontFamily: 'var(--font-heading)' }}>
+                    {item.title}
+                  </h4>
+                  <p className="text-secondary small mb-0 leading-relaxed">
+                    {item.description}
+                  </p>
                 </div>
-
-                {/* Published Numerical Value */}
-                <div className="stat-value fw-bold display-5 mb-1 text-accent">
-                  {stat.value}
-                </div>
-
-                {/* Metric Label */}
-                <p className="stat-label fw-medium mb-0">
-                  {stat.label}
-                </p>
               </div>
             </div>
           ))}
@@ -46,5 +68,3 @@ function Statistics() {
     </section>
   );
 }
-
-export default Statistics;

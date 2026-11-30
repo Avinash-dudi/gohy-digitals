@@ -5,128 +5,186 @@ import ContactForm from '../components/ContactForm';
 
 /**
  * ContactPage Component (Route: /contact)
- * Contains the validated enquiry form, office address, Google Maps, phone, WhatsApp and hours.
+ * Redesigned to 1:1 Jathin Media 2-Column Split:
+ * - Left: "Reach GoHy Digitals" direct contact channels, verified Hyderabad address, hours, response promise
+ * - Right: "Tell Us About Your Project" with robust validated ContactForm
+ * - Bottom: Full-width responsive Google Map embed of Hyderabad HQ
  */
 export default function ContactPage() {
   usePageMeta(
     'Contact Us — Hyderabad Office & Free Project Enquiry',
-    'Get in touch with GoHy Digitals. Visit our Moosarambagh office in Hyderabad, phone +91 96187 90401, or submit your project details.'
+    'Get in touch with GoHy Digitals. Connect directly with our team in Hyderabad via phone, WhatsApp, email, or send us your project requirements.'
   );
+
+  const officeAddress = "Vijetha Golden Empire, 402, Moosarambagh Road, Opposite Pillar 1504, Moosarambagh, Dilsukhnagar, Hyderabad, Telangana 500036";
+  const mapsSearchUrl = "https://maps.google.com/?q=Vijetha+golden+empire,+402,+Moosarambagh+Rd,+opposite+pillar+no+1504,+Moosarambagh,+East+Prasanth+Nagar,+Dilsukhnagar,+Hyderabad,+Telangana+500036";
 
   return (
     <div className="contact-page">
+      {/* 1. Page Header */}
       <PageHeader
         badge="Get In Touch"
-        title="Contact GoHy Digitals"
-        subtitle="Have a project in mind, need a quote, or want to discuss scaling your digital presence? Send us a message or visit our Hyderabad office."
+        title="Let's Discuss Your Project and Growth Goals"
+        subtitle="Have questions about our performance marketing campaigns, web development, or want to audit your current digital channels? Reach out through any channel below."
         breadcrumbs={[{ label: 'Contact Us' }]}
       />
 
-      <section className="contact-details-section py-5">
-        <div className="container">
-          <div className="row g-4 align-items-stretch">
-            {/* Left Column: Contact Form with Real-time Validation */}
-            <div className="col-lg-7">
-              <div className="gohy-card h-100 p-4 p-md-5 rounded-4 position-relative">
-                <div className="mb-4">
-                  <span className="badge gohy-badge px-3 py-2 rounded-pill mb-2">
-                    <i className="bi bi-chat-dots me-1"></i> Send Us A Message
-                  </span>
-                  <h2 className="h3 fw-bold mb-2">Start A Conversation</h2>
-                  <p className="text-secondary small mb-0">
-                    Fill out the form below. We will review your requirements and respond promptly.
-                  </p>
-                </div>
-                {/* Embedded ContactForm component which has the working Spring Boot API integration & client-side validation */}
-                <ContactForm />
-              </div>
-            </div>
+      {/* Trust Badges */}
+      <div className="container text-center pt-2 pb-4">
+        <div className="d-flex flex-wrap justify-content-center gap-4 small text-secondary">
+          <span className="d-flex align-items-center gap-1">
+            <i className="bi bi-shield-check" style={{ color: 'var(--gohy-accent)' }}></i> No Obligation Consultation
+          </span>
+          <span className="d-flex align-items-center gap-1">
+            <i className="bi bi-lightning-charge" style={{ color: 'var(--gohy-accent)' }}></i> Prompt Response During Business Hours
+          </span>
+          <span className="d-flex align-items-center gap-1">
+            <i className="bi bi-headset" style={{ color: 'var(--gohy-accent)' }}></i> Direct Specialist Access
+          </span>
+        </div>
+      </div>
 
-            {/* Right Column: Verified Office Location & Contact Channels */}
+      {/* 2. Main 2-Column Contact Section */}
+      <section className="py-5 position-relative">
+        <div className="container py-4">
+          <div className="row g-5 align-items-stretch">
+            {/* Left Column: Reach GoHy Digitals */}
             <div className="col-lg-5">
-              <div className="d-flex flex-column gap-4 h-100">
-                {/* Office Card */}
-                <div className="gohy-card p-4 rounded-4">
-                  <h3 className="h5 fw-bold mb-3 d-flex align-items-center gap-2">
-                    <i className="bi bi-geo-alt-fill text-accent"></i>
-                    <span>Office Address</span>
-                  </h3>
-                  <p className="text-secondary small mb-3">
-                    Vijetha Golden Empire, 402, Moosarambagh Rd, Opposite pillar no 1504, Moosarambagh, East Prasanth Nagar, Dilsukhnagar, Hyderabad, Telangana 500036
-                  </p>
-                  <div className="d-flex align-items-center gap-2 small text-secondary mb-3">
-                    <i className="bi bi-clock-fill text-accent"></i>
-                    <span>Working Hours: 10:00 AM – 8:00 PM (Mon – Sat)</span>
-                  </div>
-                  <a
-                    href="https://maps.google.com/?q=Vijetha+golden+empire+Moosarambagh+Hyderabad"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="btn btn-outline-success btn-sm rounded-pill w-100 fw-semibold"
-                  >
-                    <i className="bi bi-map me-1"></i> Open in Google Maps
-                  </a>
-                </div>
+              <div className="gohy-card h-100 p-4 p-md-5 rounded-4 d-flex flex-column justify-content-between border">
+                <div>
+                  <span className="badge rounded-pill px-3 py-1 mb-3 border"
+                        style={{ backgroundColor: 'var(--gohy-surface)', color: 'var(--gohy-accent)', borderColor: 'var(--gohy-border)' }}>
+                    <i className="bi bi-headset me-1"></i> Direct Channels
+                  </span>
 
-                {/* Direct Communications Card */}
-                <div className="gohy-card p-4 rounded-4">
-                  <h3 className="h5 fw-bold mb-3 d-flex align-items-center gap-2">
-                    <i className="bi bi-telephone-fill text-accent"></i>
-                    <span>Direct Communication</span>
-                  </h3>
-                  <div className="d-flex flex-column gap-3 small">
-                    <div className="d-flex align-items-center justify-content-between p-2 rounded-3 bg-dark border border-secondary border-opacity-25">
-                      <div>
-                        <div className="text-muted extra-small">Phone Support</div>
-                        <div className="fw-bold">+91 96187 90401</div>
+                  <h2 className="display-6 fw-extrabold mb-3" style={{ fontFamily: 'var(--font-heading)' }}>
+                    Reach GoHy Digitals
+                  </h2>
+
+                  <p className="text-secondary leading-relaxed mb-4">
+                    Have a question about our services, pricing, or want to explore how we can grow your business? Reach out through any channel below.
+                  </p>
+
+                  {/* Channel 1: Phone & WhatsApp */}
+                  <div className="p-3 rounded-3 mb-3 border" style={{ backgroundColor: 'var(--gohy-surface)', borderColor: 'var(--gohy-border)' }}>
+                    <div className="d-flex align-items-center justify-content-between mb-2">
+                      <div className="d-flex align-items-center gap-2">
+                        <i className="bi bi-telephone-fill" style={{ color: 'var(--gohy-accent)' }}></i>
+                        <span className="fw-semibold text-white small">Direct Line & WhatsApp</span>
                       </div>
-                      <a href="tel:+919618790401" className="btn btn-sm btn-gohy-primary rounded-pill px-3">
+                      <span className="badge bg-dark text-secondary small font-monospace">+91 96187 90401</span>
+                    </div>
+                    <div className="d-flex gap-2 pt-1">
+                      <a href="tel:+919618790401" className="btn btn-sm btn-gohy-primary rounded-pill px-3 fw-semibold">
                         Call Now
                       </a>
-                    </div>
-
-                    <div className="d-flex align-items-center justify-content-between p-2 rounded-3 bg-dark border border-secondary border-opacity-25">
-                      <div>
-                        <div className="text-muted extra-small">WhatsApp Chat</div>
-                        <div className="fw-bold">+91 96187 90401</div>
-                      </div>
                       <a
-                        href="https://wa.me/919618790401"
+                        href="https://wa.me/919618790401?text=Hi%20GoHy%20Digitals%2C%20I%20would%20like%20to%20discuss%20a%20project."
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="btn btn-sm btn-outline-success rounded-pill px-3"
+                        className="btn btn-sm btn-gohy-outline rounded-pill px-3 fw-semibold d-inline-flex align-items-center gap-1"
                       >
-                        <i className="bi bi-whatsapp me-1"></i> Chat
-                      </a>
-                    </div>
-
-                    <div className="d-flex align-items-center justify-content-between p-2 rounded-3 bg-dark border border-secondary border-opacity-25">
-                      <div>
-                        <div className="text-muted extra-small">Official Email</div>
-                        <div className="fw-bold">contact@gohydigital.com</div>
-                      </div>
-                      <a href="mailto:contact@gohydigital.com" className="btn btn-sm btn-gohy-outline rounded-pill px-3">
-                        Email
+                        <i className="bi bi-whatsapp" style={{ color: '#25D366' }}></i>
+                        <span>WhatsApp</span>
                       </a>
                     </div>
                   </div>
+
+                  {/* Channel 2: Official Email */}
+                  <div className="p-3 rounded-3 mb-3 border" style={{ backgroundColor: 'var(--gohy-surface)', borderColor: 'var(--gohy-border)' }}>
+                    <div className="d-flex align-items-center justify-content-between mb-2">
+                      <div className="d-flex align-items-center gap-2">
+                        <i className="bi bi-envelope-fill" style={{ color: 'var(--gohy-accent)' }}></i>
+                        <span className="fw-semibold text-white small">Email Inquiries</span>
+                      </div>
+                      <span className="text-secondary small font-monospace">contact@gohydigital.com</span>
+                    </div>
+                    <a href="mailto:contact@gohydigital.com" className="btn btn-sm btn-gohy-outline rounded-pill px-3 fw-semibold">
+                      Send Email
+                    </a>
+                  </div>
+
+                  {/* Channel 3: Hyderabad Office Address */}
+                  <div className="p-3 rounded-3 border" style={{ backgroundColor: 'var(--gohy-surface)', borderColor: 'var(--gohy-border)' }}>
+                    <div className="d-flex align-items-center gap-2 mb-2">
+                      <i className="bi bi-geo-alt-fill" style={{ color: 'var(--gohy-accent)' }}></i>
+                      <span className="fw-semibold text-white small">Hyderabad Headquarters</span>
+                    </div>
+                    <p className="text-secondary small mb-2 leading-relaxed">
+                      {officeAddress}
+                    </p>
+                    <div className="text-secondary small mb-3">
+                      <i className="bi bi-clock me-1" style={{ color: 'var(--gohy-accent)' }}></i>
+                      Monday &ndash; Saturday: 10:00 AM &ndash; 8:00 PM
+                    </div>
+                    <a
+                      href={mapsSearchUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-decoration-none small text-white d-inline-flex align-items-center gap-1 hover-accent"
+                    >
+                      <span>Get Directions</span>
+                      <i className="bi bi-box-arrow-up-right small"></i>
+                    </a>
+                  </div>
                 </div>
 
-                {/* Embedded Google Map Preview */}
-                <div className="gohy-card p-2 rounded-4 overflow-hidden flex-grow-1 min-h-200">
-                  <iframe
-                    title="GoHy Digitals Office Location"
-                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3807.8228303038626!2d78.508535!3d17.372224!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bcb9841f3e7b165%3A0xb3a8269784382601!2sMoosarambagh%2C%20Hyderabad%2C%20Telangana!5e0!3m2!1sen!2sin!4v1700000000000!5m2!1sen!2sin"
-                    width="100%"
-                    height="100%"
-                    style={{ border: 0, minHeight: '220px', borderRadius: '12px' }}
-                    allowFullScreen=""
-                    loading="lazy"
-                    referrerPolicy="no-referrer-when-downgrade"
-                  ></iframe>
+                {/* Response Commitment */}
+                <div className="pt-4 mt-4 border-top text-secondary small d-flex align-items-center gap-2" style={{ borderColor: 'var(--gohy-border)' }}>
+                  <i className="bi bi-lightning-charge-fill" style={{ color: 'var(--gohy-accent)' }}></i>
+                  <span>Prompt response during business hours (10:00 AM – 8:00 PM).</span>
                 </div>
               </div>
             </div>
+
+            {/* Right Column: Tell Us About Your Project Form */}
+            <div className="col-lg-7">
+              <div className="gohy-card h-100 p-4 p-md-5 rounded-4 position-relative border"
+                   style={{ backgroundColor: 'var(--gohy-card)' }}>
+                <div className="mb-4">
+                  <span className="badge rounded-pill px-3 py-1 mb-3 border"
+                        style={{ backgroundColor: 'var(--gohy-surface)', color: 'var(--gohy-accent)', borderColor: 'var(--gohy-border)' }}>
+                    <i className="bi bi-chat-text me-1"></i> Send a Message
+                  </span>
+                  <h2 className="display-6 fw-extrabold mb-2" style={{ fontFamily: 'var(--font-heading)' }}>
+                    Tell Us About Your Project
+                  </h2>
+                  <p className="text-secondary small leading-relaxed mb-0">
+                    No spam, no obligation. We'll analyze your requirements, review your current channels, and follow up with an actionable growth proposal.
+                  </p>
+                </div>
+
+                {/* Full-Stack Contact Form */}
+                <ContactForm formId="contact-page-form" />
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 3. Full-Width Hyderabad Location Map */}
+      <section className="py-5 position-relative border-top" style={{ backgroundColor: 'var(--gohy-surface)', borderColor: 'var(--gohy-border)' }}>
+        <div className="container py-4">
+          <div className="text-center mx-auto mb-4" style={{ maxWidth: '680px' }}>
+            <h3 className="h4 fw-bold mb-2" style={{ fontFamily: 'var(--font-heading)' }}>
+              Find Us on the Map
+            </h3>
+            <p className="text-secondary small mb-0">
+              Conveniently located near Moosarambagh Metro Station in Hyderabad.
+            </p>
+          </div>
+
+          <div className="rounded-4 overflow-hidden border" style={{ borderColor: 'var(--gohy-border)', height: '400px' }}>
+            <iframe
+              title="GoHy Digitals Hyderabad Map"
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3807.6713915848834!2d78.50854427493457!3d17.379566983506725!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bcb98ff484c2a7f%3A0xe54e2a865b214df9!2sVijetha%20Golden%20Empire!5e0!3m2!1sen!2sin!4v1700000000000!5m2!1sen!2sin"
+              width="100%"
+              height="100%"
+              style={{ border: 0, filter: 'invert(90%) hue-rotate(180deg) contrast(90%)' }}
+              allowFullScreen=""
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+            />
           </div>
         </div>
       </section>

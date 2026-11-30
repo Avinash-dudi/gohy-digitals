@@ -1,98 +1,82 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
 import { usePageMeta } from '../hooks/usePageMeta';
 import Hero from '../components/Hero';
-import Services from '../components/Services';
-import Portfolio from '../components/Portfolio';
-import Statistics from '../components/Statistics';
-import TechStack from '../components/TechStack';
+import CapabilitiesTicker from '../components/home/CapabilitiesTicker';
+import ProblemsSection from '../components/home/ProblemsSection';
+import HomeServicesSection from '../components/home/HomeServicesSection';
+import HomeWebServicesSection from '../components/home/HomeWebServicesSection';
+import IndustriesSection from '../components/home/IndustriesSection';
 import WhyChooseUs from '../components/WhyChooseUs';
-import Testimonials from '../components/Testimonials';
-import CTASection from '../components/CTASection';
+import HomeWorkSection from '../components/home/HomeWorkSection';
+import WhyPartnerSection from '../components/home/WhyPartnerSection';
+import AuditCTASection from '../components/home/AuditCTASection';
+import HomeFAQSection from '../components/home/HomeFAQSection';
+import ContactCTASection from '../components/home/ContactCTASection';
+import LocationSection from '../components/home/LocationSection';
 
 /**
  * HomePage Component (Route: /)
- * Introduces the company and directs visitors to dedicated subpages
+ * Complete 1:1 Reference Architecture aligned with Jathin Media:
+ * 1. Hero Section (Approved headline, copy, and live growth preview)
+ * 2. Capabilities Ticker (#metrics strip)
+ * 3. Marketing Problems & The Fix (#problems 6 cards + solution)
+ * 4. 10 Digital Marketing Services (#services grid)
+ * 5. 8 Web Services (#web-services grid)
+ * 6. 10 Industry Verticals (#industries badges)
+ * 7. 4-Step Strategic Growth Framework (#approach)
+ * 8. Work & Strategic Outcomes (#work 3 outcome cards)
+ * 9. Why Partner With GoHy Digitals (#why 6 principles)
+ * 10. Free Marketing Audit CTA (#audit-cta dark container)
+ * 11. FAQ Section (#faq 8 accordions)
+ * 12. Closing Contact CTA Banner (#contact-cta)
+ * 13. Hyderabad Office Location (#location card & map)
  */
 export default function HomePage({ onOpenConsultation }) {
   usePageMeta(
-    'Complete Web Services & End-to-End Digital Marketing',
-    'GoHy Digitals provides high-performance web development and ROI-focused digital marketing solutions in Hyderabad, India.'
+    'Performance Marketing & Modern Web Development',
+    'GoHy Digitals helps businesses grow through data-driven digital marketing campaigns, high-converting websites, and structured performance funnels in Hyderabad and beyond.'
   );
 
   return (
     <div className="home-page">
-      {/* Hero Section with Live Code Visual */}
+      {/* 1. Hero Section */}
       <Hero onOpenConsultation={onOpenConsultation} />
 
-      {/* Verified Statistics Bar */}
-      <Statistics />
+      {/* 2. Capabilities & Focus Ticker */}
+      <CapabilitiesTicker />
 
-      {/* Why Choose GoHy Digitals */}
+      {/* 3. Problems & The Fix */}
+      <ProblemsSection onOpenConsultation={onOpenConsultation} />
+
+      {/* 4. 10 Digital Marketing Services */}
+      <HomeServicesSection onOpenConsultation={onOpenConsultation} />
+
+      {/* 5. 8 Web Services */}
+      <HomeWebServicesSection onOpenConsultation={onOpenConsultation} />
+
+      {/* 6. 10 Industry Verticals */}
+      <IndustriesSection />
+
+      {/* 7. 4-Step Strategic Growth Framework */}
       <WhyChooseUs />
 
-      {/* Services Overview Preview */}
-      <section className="services-overview-preview py-5">
-        <div className="container">
-          <div className="text-center mb-5">
-            <span className="badge gohy-badge px-3 py-2 rounded-pill mb-3">
-              <i className="bi bi-gear-wide-connected me-1"></i> Core Capabilities
-            </span>
-            <h2 className="display-6 fw-bold mb-3">Comprehensive Digital Solutions</h2>
-            <p className="text-secondary max-w-650 mx-auto">
-              Explore our core digital marketing and web engineering service offerings designed to elevate your brand.
-            </p>
-          </div>
-          <Services onOpenConsultation={onOpenConsultation} />
-          <div className="text-center mt-4">
-            <div className="d-flex flex-wrap justify-content-center gap-3">
-              <Link to="/web-services" className="btn btn-gohy-primary px-4 py-2 rounded-pill fw-semibold">
-                Explore Web Services <i className="bi bi-arrow-right ms-1"></i>
-              </Link>
-              <Link to="/digital-marketing" className="btn btn-gohy-outline px-4 py-2 rounded-pill fw-semibold">
-                Explore Digital Marketing <i className="bi bi-arrow-right ms-1"></i>
-              </Link>
-            </div>
-          </div>
-        </div>
-      </section>
+      {/* 8. Strategic Work Outcomes (Illustrative Strategy Showcases) */}
+      <HomeWorkSection onOpenConsultation={onOpenConsultation} />
 
-      {/* Selected Portfolio Highlights */}
-      <section className="portfolio-preview-section py-5">
-        <div className="container">
-          <div className="d-flex flex-column flex-md-row justify-content-between align-items-md-end mb-4">
-            <div>
-              <span className="badge gohy-badge px-3 py-2 rounded-pill mb-3">
-                <i className="bi bi-briefcase me-1"></i> Proven Track Record
-              </span>
-              <h2 className="display-6 fw-bold mb-2">Selected Client Work</h2>
-              <p className="text-secondary mb-0">Real websites and digital campaigns delivered for real businesses.</p>
-            </div>
-            <Link to="/portfolio" className="btn btn-gohy-outline rounded-pill px-4 py-2 mt-3 mt-md-0">
-              View All Projects <i className="bi bi-arrow-right ms-1"></i>
-            </Link>
-          </div>
-          <Portfolio />
-        </div>
-      </section>
+      {/* 9. Why Partner With GoHy Digitals (6 Core Principles) */}
+      <WhyPartnerSection />
 
-      {/* Technologies Preview */}
-      <section className="tech-preview-section py-5">
-        <div className="container">
-          <TechStack />
-          <div className="text-center mt-3">
-            <Link to="/technologies" className="btn btn-gohy-outline rounded-pill px-4 py-2">
-              Browse Full Technology Stack <i className="bi bi-arrow-right ms-1"></i>
-            </Link>
-          </div>
-        </div>
-      </section>
+      {/* 10. Free Marketing Audit CTA Container */}
+      <AuditCTASection onOpenConsultation={onOpenConsultation} />
 
-      {/* Verified Client Testimonials */}
-      <Testimonials />
+      {/* 11. Frequently Asked Questions (8 Accordion Items) */}
+      <HomeFAQSection />
 
-      {/* Bottom Consultation CTA */}
-      <CTASection onOpenConsultation={onOpenConsultation} />
+      {/* 12. Closing Contact CTA Banner */}
+      <ContactCTASection onOpenConsultation={onOpenConsultation} />
+
+      {/* 13. Hyderabad Office Location & Map */}
+      <LocationSection />
     </div>
   );
 }
