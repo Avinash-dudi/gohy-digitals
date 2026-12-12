@@ -1,8 +1,10 @@
 import React, { useState } from 'react';
+import Reveal from '../Reveal';
+import SectionEyebrow from '../SectionEyebrow';
 
 /**
- * FAQ Section — Jathin Media Reference
- * Accordion with 8 core questions addressing objections, deliverables, and timelines.
+ * FAQ Section
+ * Editorial hairline-divider accordion (un-boxed Jathin Media pattern) with smooth CSS-grid transitions.
  */
 export default function HomeFAQSection() {
   const [openIndex, setOpenIndex] = useState(0);
@@ -38,74 +40,67 @@ export default function HomeFAQSection() {
     },
     {
       q: 'How do we get started with GoHy Digitals?',
-      a: "Click 'Book a Free Audit' or contact us directly via WhatsApp or our contact form. We'll schedule a discovery call, review your current channels, and present a custom growth proposal tailored to your goals."
+      a: "Click 'Book a Free Marketing Audit' or contact us directly via WhatsApp or our contact form. We'll schedule a discovery call, review your current channels, and present a custom growth proposal tailored to your goals."
     }
   ];
 
   const toggleFAQ = (idx) => {
-    setOpenIndex(openIndex === idx ? -1 : idx);
+    setOpenIndex((prev) => (prev === idx ? -1 : idx));
   };
 
   return (
-    <section id="faq" className="py-5 position-relative">
+    <section id="faq" className="py-5 py-lg-6 position-relative" style={{ backgroundColor: 'var(--gohy-surface)' }}>
       <div className="container py-4">
-        {/* Section Header */}
-        <div className="text-center mx-auto mb-5" style={{ maxWidth: '680px' }}>
-          <div className="d-inline-flex align-items-center gap-2 px-3 py-1 rounded-pill mb-3 border"
-               style={{ backgroundColor: 'var(--gohy-card)', borderColor: 'var(--gohy-border)' }}>
-            <i className="bi bi-question-circle" style={{ color: 'var(--gohy-accent)' }}></i>
-            <span className="small fw-semibold text-uppercase" style={{ letterSpacing: '0.06em', fontSize: '0.78rem' }}>
-              Common Questions
-            </span>
+        <div className="row g-5 align-items-start">
+          {/* Left Sticky Header Column */}
+          <div className="col-lg-4">
+            <Reveal>
+              <SectionEyebrow label="Common Questions" />
+              <h2 className="display-6 fw-extrabold mb-3" style={{ fontFamily: 'var(--font-heading)' }}>
+                Questions, Answered.
+              </h2>
+              <p className="text-secondary leading-relaxed mb-0">
+                Everything you need to know about partnering with GoHy Digitals for performance marketing and web engineering.
+              </p>
+            </Reveal>
           </div>
 
-          <h2 className="display-5 fw-extrabold mb-3" style={{ fontFamily: 'var(--font-heading)' }}>
-            Questions, Answered.
-          </h2>
+          {/* Right Un-Boxed Editorial Divider Accordion */}
+          <div className="col-lg-8">
+            <div className="gohy-faq-list">
+              {faqs.map((faq, idx) => {
+                const isOpen = openIndex === idx;
+                return (
+                  <Reveal key={idx} delay={Math.min(idx * 40, 200)}>
+                    <div className={`gohy-faq-item ${isOpen ? 'is-open' : ''}`}>
+                      <button
+                        type="button"
+                        className="w-100 py-4 px-2 px-sm-3 text-start d-flex justify-content-between align-items-center bg-transparent border-0 text-white"
+                        onClick={() => toggleFAQ(idx)}
+                        style={{ cursor: 'pointer' }}
+                        aria-expanded={isOpen}
+                      >
+                        <span className="fw-bold pe-3" style={{ fontFamily: 'var(--font-heading)', fontSize: '1.05rem' }}>
+                          {faq.q}
+                        </span>
+                        <span className="faq-toggle-badge" aria-hidden="true">
+                          <i className="bi bi-plus-lg small"></i>
+                        </span>
+                      </button>
 
-          <p className="text-secondary leading-relaxed">
-            Everything you need to know about partnering with GoHy Digitals for marketing and web engineering.
-          </p>
-        </div>
-
-        {/* Accordion List */}
-        <div className="mx-auto" style={{ maxWidth: '840px' }}>
-          {faqs.map((faq, idx) => {
-            const isOpen = openIndex === idx;
-            return (
-              <div
-                key={idx}
-                className="mb-3 rounded-3 border overflow-hidden transition-all"
-                style={{
-                  backgroundColor: 'var(--gohy-card)',
-                  borderColor: isOpen ? 'var(--gohy-accent)' : 'var(--gohy-border)'
-                }}
-              >
-                <button
-                  type="button"
-                  className="w-100 p-4 text-start d-flex justify-content-between align-items-center bg-transparent border-0 text-white"
-                  onClick={() => toggleFAQ(idx)}
-                  style={{ cursor: 'pointer' }}
-                  aria-expanded={isOpen}
-                >
-                  <span className="fw-bold pe-3" style={{ fontFamily: 'var(--font-heading)', fontSize: '1.05rem' }}>
-                    {faq.q}
-                  </span>
-                  <i
-                    className={`bi ${isOpen ? 'bi-dash-circle-fill' : 'bi-plus-circle'} fs-5`}
-                    style={{ color: isOpen ? 'var(--gohy-accent)' : 'var(--gohy-text-secondary)', transition: 'transform 0.2s' }}
-                  />
-                </button>
-
-                {isOpen && (
-                  <div className="px-4 pb-4 pt-1 text-secondary leading-relaxed border-top"
-                       style={{ borderColor: 'rgba(255, 255, 255, 0.05)', fontSize: '0.95rem' }}>
-                    {faq.a}
-                  </div>
-                )}
-              </div>
-            );
-          })}
+                      <div className={`gohy-faq-panel ${isOpen ? 'is-open' : ''}`}>
+                        <div className="gohy-faq-inner">
+                          <div className="px-2 px-sm-3 pb-4 text-secondary leading-relaxed" style={{ fontSize: '0.95rem' }}>
+                            {faq.a}
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </Reveal>
+                );
+              })}
+            </div>
+          </div>
         </div>
       </div>
     </section>

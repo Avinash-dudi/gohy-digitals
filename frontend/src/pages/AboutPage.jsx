@@ -3,6 +3,8 @@ import { Link } from 'react-router-dom';
 import { usePageMeta } from '../hooks/usePageMeta';
 import PageHeader from '../components/PageHeader';
 import AuditCTASection from '../components/home/AuditCTASection';
+import Reveal from '../components/Reveal';
+import SectionEyebrow from '../components/SectionEyebrow';
 
 /**
  * AboutPage Component (Route: /about)
@@ -159,10 +161,7 @@ export default function AboutPage({ onOpenConsultation }) {
         <div className="container py-4">
           <div className="row g-5 align-items-center">
             <div className="col-lg-6">
-              <span className="badge rounded-pill px-3 py-1 mb-3 border"
-                    style={{ backgroundColor: 'var(--gohy-card)', color: 'var(--gohy-accent)', borderColor: 'var(--gohy-border)' }}>
-                <i className="bi bi-compass me-1"></i> Who We Are
-              </span>
+              <SectionEyebrow label="Who We Are" className="mb-3" />
               <h2 className="display-6 fw-extrabold mb-4" style={{ fontFamily: 'var(--font-heading)' }}>
                 A Modern Agency for Growth-Driven Businesses
               </h2>
@@ -191,15 +190,17 @@ export default function AboutPage({ onOpenConsultation }) {
               <div className="row g-4">
                 {capabilities.map((cap, idx) => (
                   <div key={idx} className="col-sm-6">
-                    <div className="gohy-card p-4 rounded-4 h-100 border">
-                      <div className="feature-icon-wrapper mb-3" style={{ width: '48px', height: '48px' }}>
-                        <i className={`bi ${cap.icon} fs-4`} style={{ color: 'var(--gohy-accent)' }}></i>
+                    <Reveal delay={(idx % 2) * 70} className="h-100">
+                      <div className="gohy-card p-4 rounded-4 h-100 border">
+                        <div className="feature-icon-wrapper mb-3" style={{ width: '48px', height: '48px' }}>
+                          <i className={`bi ${cap.icon} fs-4`} style={{ color: 'var(--gohy-accent)' }}></i>
+                        </div>
+                        <h3 className="h5 fw-bold mb-2" style={{ fontFamily: 'var(--font-heading)' }}>{cap.title}</h3>
+                        <p className="text-secondary small mb-0 leading-relaxed">
+                          {cap.desc}
+                        </p>
                       </div>
-                      <h3 className="h5 fw-bold mb-2" style={{ fontFamily: 'var(--font-heading)' }}>{cap.title}</h3>
-                      <p className="text-secondary small mb-0 leading-relaxed">
-                        {cap.desc}
-                      </p>
-                    </div>
+                    </Reveal>
                   </div>
                 ))}
               </div>
@@ -212,10 +213,7 @@ export default function AboutPage({ onOpenConsultation }) {
       <section className="py-5 position-relative border-top" style={{ backgroundColor: 'var(--gohy-surface)', borderColor: 'var(--gohy-border)' }}>
         <div className="container py-4">
           <div className="text-center mx-auto mb-5" style={{ maxWidth: '680px' }}>
-            <span className="badge rounded-pill px-3 py-1 mb-3 border"
-                  style={{ backgroundColor: 'var(--gohy-card)', color: 'var(--gohy-accent)', borderColor: 'var(--gohy-border)' }}>
-              <i className="bi bi-eye me-1"></i> Strategic Purpose
-            </span>
+            <SectionEyebrow label="Strategic Purpose" centered className="mb-3" />
             <h2 className="display-6 fw-extrabold mb-3" style={{ fontFamily: 'var(--font-heading)' }}>
               What Drives Us Forward
             </h2>
@@ -226,35 +224,39 @@ export default function AboutPage({ onOpenConsultation }) {
 
           <div className="row g-4">
             <div className="col-lg-6">
-              <div className="gohy-card p-4 p-md-5 rounded-4 h-100 border position-relative overflow-hidden">
-                <div className="d-flex align-items-center gap-3 mb-4">
-                  <div className="feature-icon-wrapper" style={{ width: '48px', height: '48px' }}>
-                    <i className="bi bi-flag fs-4" style={{ color: 'var(--gohy-accent)' }}></i>
+              <Reveal className="h-100">
+                <div className="gohy-card p-4 p-md-5 rounded-4 h-100 border position-relative overflow-hidden">
+                  <div className="d-flex align-items-center gap-3 mb-4">
+                    <div className="feature-icon-wrapper" style={{ width: '48px', height: '48px' }}>
+                      <i className="bi bi-flag fs-4" style={{ color: 'var(--gohy-accent)' }}></i>
+                    </div>
+                    <h3 className="h4 fw-bold mb-0 text-white" style={{ fontFamily: 'var(--font-heading)' }}>
+                      Our Mission
+                    </h3>
                   </div>
-                  <h3 className="h4 fw-bold mb-0 text-white" style={{ fontFamily: 'var(--font-heading)' }}>
-                    Our Mission
-                  </h3>
+                  <p className="text-secondary leading-relaxed mb-0" style={{ fontSize: '1.05rem', lineHeight: 1.7 }}>
+                    To help forward-thinking businesses build resilient, scalable digital systems by uniting high-performance media buying with precision web engineering — eliminating wasted ad spend and delivering transparent, measurable growth.
+                  </p>
                 </div>
-                <p className="text-secondary leading-relaxed mb-0" style={{ fontSize: '1.05rem', lineHeight: 1.7 }}>
-                  To help forward-thinking businesses build resilient, scalable digital systems by uniting high-performance media buying with precision web engineering — eliminating wasted ad spend and delivering transparent, measurable growth.
-                </p>
-              </div>
+              </Reveal>
             </div>
 
             <div className="col-lg-6">
-              <div className="gohy-card p-4 p-md-5 rounded-4 h-100 border position-relative overflow-hidden">
-                <div className="d-flex align-items-center gap-3 mb-4">
-                  <div className="feature-icon-wrapper" style={{ width: '48px', height: '48px' }}>
-                    <i className="bi bi-binoculars fs-4" style={{ color: 'var(--gohy-accent)' }}></i>
+              <Reveal delay={80} className="h-100">
+                <div className="gohy-card p-4 p-md-5 rounded-4 h-100 border position-relative overflow-hidden">
+                  <div className="d-flex align-items-center gap-3 mb-4">
+                    <div className="feature-icon-wrapper" style={{ width: '48px', height: '48px' }}>
+                      <i className="bi bi-binoculars fs-4" style={{ color: 'var(--gohy-accent)' }}></i>
+                    </div>
+                    <h3 className="h4 fw-bold mb-0 text-white" style={{ fontFamily: 'var(--font-heading)' }}>
+                      Our Vision
+                    </h3>
                   </div>
-                  <h3 className="h4 fw-bold mb-0 text-white" style={{ fontFamily: 'var(--font-heading)' }}>
-                    Our Vision
-                  </h3>
+                  <p className="text-secondary leading-relaxed mb-0" style={{ fontSize: '1.05rem', lineHeight: 1.7 }}>
+                    To become the most trusted digital marketing and web engineering partner for growing companies across India, recognized for technical rigor, relentless optimization, and measurable commercial results.
+                  </p>
                 </div>
-                <p className="text-secondary leading-relaxed mb-0" style={{ fontSize: '1.05rem', lineHeight: 1.7 }}>
-                  To become the most trusted digital marketing and web engineering partner for growing companies across India, recognized for technical rigor, relentless optimization, and measurable commercial results.
-                </p>
-              </div>
+              </Reveal>
             </div>
           </div>
         </div>
@@ -264,10 +266,7 @@ export default function AboutPage({ onOpenConsultation }) {
       <section className="py-5 position-relative border-top" style={{ borderColor: 'var(--gohy-border)' }}>
         <div className="container py-4">
           <div className="text-center mx-auto mb-5" style={{ maxWidth: '680px' }}>
-            <span className="badge rounded-pill px-3 py-1 mb-3 border"
-                  style={{ backgroundColor: 'var(--gohy-card)', color: 'var(--gohy-accent)', borderColor: 'var(--gohy-border)' }}>
-              <i className="bi bi-gear me-1"></i> Methodology
-            </span>
+            <SectionEyebrow label="Methodology" centered className="mb-3" />
             <h2 className="display-6 fw-extrabold mb-3" style={{ fontFamily: 'var(--font-heading)' }}>
               How We Turn Marketing Into a Growth System
             </h2>
@@ -277,26 +276,28 @@ export default function AboutPage({ onOpenConsultation }) {
           </div>
 
           <div className="row g-4">
-            {systemSteps.map((step) => (
+            {systemSteps.map((step, idx) => (
               <div key={step.num} className="col-lg-3 col-sm-6">
-                <div className="gohy-card p-4 rounded-4 h-100 border d-flex flex-column justify-content-between">
-                  <div>
-                    <div className="d-flex justify-content-between align-items-center mb-3">
-                      <span className="fw-extrabold display-6 font-monospace" style={{ color: 'var(--gohy-accent)' }}>
-                        {step.num}
-                      </span>
-                      <span className="badge rounded-pill px-3 py-1 small" style={{ backgroundColor: 'var(--gohy-surface)', color: 'var(--gohy-text-secondary)', border: '1px solid var(--gohy-border)' }}>
-                        {step.badge}
-                      </span>
+                <Reveal delay={idx * 70} className="h-100">
+                  <div className="gohy-card p-4 rounded-4 h-100 border d-flex flex-column justify-content-between">
+                    <div>
+                      <div className="d-flex justify-content-between align-items-center mb-3">
+                        <span className="fw-extrabold display-6 font-monospace" style={{ color: 'var(--gohy-accent)' }}>
+                          {step.num}
+                        </span>
+                        <span className="badge rounded-pill px-3 py-1 small" style={{ backgroundColor: 'var(--gohy-surface)', color: 'var(--gohy-text-secondary)', border: '1px solid var(--gohy-border)' }}>
+                          {step.badge}
+                        </span>
+                      </div>
+                      <h3 className="h5 fw-bold mb-3" style={{ fontFamily: 'var(--font-heading)' }}>
+                        {step.title}
+                      </h3>
+                      <p className="text-secondary small leading-relaxed mb-0">
+                        {step.desc}
+                      </p>
                     </div>
-                    <h3 className="h5 fw-bold mb-3" style={{ fontFamily: 'var(--font-heading)' }}>
-                      {step.title}
-                    </h3>
-                    <p className="text-secondary small leading-relaxed mb-0">
-                      {step.desc}
-                    </p>
                   </div>
-                </div>
+                </Reveal>
               </div>
             ))}
           </div>
@@ -307,10 +308,7 @@ export default function AboutPage({ onOpenConsultation }) {
       <section className="py-5 position-relative border-top" style={{ backgroundColor: 'var(--gohy-surface)', borderColor: 'var(--gohy-border)' }}>
         <div className="container py-4">
           <div className="text-center mx-auto mb-5" style={{ maxWidth: '680px' }}>
-            <span className="badge rounded-pill px-3 py-1 mb-3 border"
-                  style={{ backgroundColor: 'var(--gohy-card)', color: 'var(--gohy-accent)', borderColor: 'var(--gohy-border)' }}>
-              <i className="bi bi-check-all me-1"></i> Core Values
-            </span>
+            <SectionEyebrow label="Core Values" centered className="mb-3" />
             <h2 className="display-6 fw-extrabold mb-3" style={{ fontFamily: 'var(--font-heading)' }}>
               The Principles Behind Every Decision
             </h2>
@@ -322,19 +320,21 @@ export default function AboutPage({ onOpenConsultation }) {
           <div className="row g-4">
             {principles.map((item, idx) => (
               <div key={idx} className="col-lg-4 col-md-6">
-                <div className="gohy-card p-4 rounded-4 h-100 border d-flex flex-column justify-content-between">
-                  <div>
-                    <div className="feature-icon-wrapper mb-3" style={{ width: '48px', height: '48px' }}>
-                      <i className={`bi ${item.icon} fs-4`} style={{ color: 'var(--gohy-accent)' }}></i>
+                <Reveal delay={(idx % 3) * 65} className="h-100">
+                  <div className="gohy-card p-4 rounded-4 h-100 border d-flex flex-column justify-content-between">
+                    <div>
+                      <div className="feature-icon-wrapper mb-3" style={{ width: '48px', height: '48px' }}>
+                        <i className={`bi ${item.icon} fs-4`} style={{ color: 'var(--gohy-accent)' }}></i>
+                      </div>
+                      <h3 className="h5 fw-bold mb-2 text-white" style={{ fontFamily: 'var(--font-heading)' }}>
+                        {item.title}
+                      </h3>
+                      <p className="text-secondary small leading-relaxed mb-0">
+                        {item.desc}
+                      </p>
                     </div>
-                    <h3 className="h5 fw-bold mb-2 text-white" style={{ fontFamily: 'var(--font-heading)' }}>
-                      {item.title}
-                    </h3>
-                    <p className="text-secondary small leading-relaxed mb-0">
-                      {item.desc}
-                    </p>
                   </div>
-                </div>
+                </Reveal>
               </div>
             ))}
           </div>
@@ -345,10 +345,7 @@ export default function AboutPage({ onOpenConsultation }) {
       <section className="py-5 position-relative border-top" style={{ borderColor: 'var(--gohy-border)' }}>
         <div className="container py-4">
           <div className="text-center mx-auto mb-5" style={{ maxWidth: '680px' }}>
-            <span className="badge rounded-pill px-3 py-1 mb-3 border"
-                  style={{ backgroundColor: 'var(--gohy-card)', color: 'var(--gohy-accent)', borderColor: 'var(--gohy-border)' }}>
-              <i className="bi bi-gem me-1"></i> Agency Standard
-            </span>
+            <SectionEyebrow label="Agency Standard" centered className="mb-3" />
             <h2 className="display-6 fw-extrabold mb-3" style={{ fontFamily: 'var(--font-heading)' }}>
               Built for Brands That Want Clarity, Not Promises
             </h2>
@@ -360,19 +357,21 @@ export default function AboutPage({ onOpenConsultation }) {
           <div className="row g-4">
             {valuePoints.map((val, idx) => (
               <div key={idx} className="col-lg-4 col-md-6">
-                <div className="gohy-card p-4 rounded-4 h-100 border d-flex flex-column justify-content-between">
-                  <div>
-                    <div className="feature-icon-wrapper mb-3" style={{ width: '48px', height: '48px' }}>
-                      <i className={`bi ${val.icon} fs-4`} style={{ color: 'var(--gohy-accent)' }}></i>
+                <Reveal delay={(idx % 3) * 65} className="h-100">
+                  <div className="gohy-card p-4 rounded-4 h-100 border d-flex flex-column justify-content-between">
+                    <div>
+                      <div className="feature-icon-wrapper mb-3" style={{ width: '48px', height: '48px' }}>
+                        <i className={`bi ${val.icon} fs-4`} style={{ color: 'var(--gohy-accent)' }}></i>
+                      </div>
+                      <h3 className="h5 fw-bold mb-2 text-white" style={{ fontFamily: 'var(--font-heading)' }}>
+                        {val.title}
+                      </h3>
+                      <p className="text-secondary small leading-relaxed mb-0">
+                        {val.desc}
+                      </p>
                     </div>
-                    <h3 className="h5 fw-bold mb-2 text-white" style={{ fontFamily: 'var(--font-heading)' }}>
-                      {val.title}
-                    </h3>
-                    <p className="text-secondary small leading-relaxed mb-0">
-                      {val.desc}
-                    </p>
                   </div>
-                </div>
+                </Reveal>
               </div>
             ))}
           </div>

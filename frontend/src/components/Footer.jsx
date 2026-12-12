@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
+import SectionEyebrow from './SectionEyebrow';
 
 /**
  * Modern Agency Footer — Jathin Media Reference Architecture
@@ -35,14 +36,10 @@ export default function Footer({ onOpenConsultation }) {
     <footer className="footer-section pt-5 pb-4 mt-auto border-top gohy-footer" style={{ backgroundColor: 'var(--gohy-bg)', borderColor: 'var(--gohy-border)' }}>
       <div className="container">
         {/* 1. Top Newsletter Area */}
-        <div className="p-4 p-md-5 rounded-4 mb-5 border position-relative overflow-hidden"
-             style={{ backgroundColor: 'var(--gohy-card)', borderColor: 'var(--gohy-border)' }}>
-          <div className="row align-items-center gy-4">
+        <div className="gohy-surface-panel p-4 p-md-5 rounded-4 mb-5 position-relative overflow-hidden">
+          <div className="row align-items-center gy-4 position-relative z-1">
             <div className="col-lg-6">
-              <span className="badge rounded-pill px-3 py-1 mb-2 border"
-                    style={{ backgroundColor: 'var(--gohy-surface)', color: 'var(--gohy-accent)', borderColor: 'var(--gohy-border)' }}>
-                <i className="bi bi-envelope-paper me-1"></i> Industry Intelligence
-              </span>
+              <SectionEyebrow label="Industry Intelligence" className="mb-2" />
               <h3 className="h3 fw-extrabold mb-2 text-white" style={{ fontFamily: 'var(--font-heading)' }}>
                 Marketing insights, no fluff.
               </h3>
@@ -148,7 +145,7 @@ export default function Footer({ onOpenConsultation }) {
                 <i className="bi bi-facebook"></i>
               </a>
               <a
-                href="https://wa.me/919618790401"
+                href="https://wa.me/917799574077"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="social-btn"
@@ -216,8 +213,8 @@ export default function Footer({ onOpenConsultation }) {
               </p>
               <p className="mb-2">
                 <i className="bi bi-telephone-fill me-2" style={{ color: 'var(--gohy-accent)' }}></i>
-                <a href="tel:+919618790401" className="text-secondary text-decoration-none hover-accent">
-                  +91 96187 90401
+                <a href="tel:+917799574077" className="text-secondary text-decoration-none hover-accent">
+                  +91 77995 74077
                 </a>
               </p>
               <p className="mb-3">
@@ -248,7 +245,7 @@ export default function Footer({ onOpenConsultation }) {
             <Link to="/portfolio" className="text-secondary text-decoration-none hover-accent">Our Work</Link>
             <Link to="/contact" className="text-secondary text-decoration-none hover-accent">Contact</Link>
             <a
-              href="https://wa.me/919618790401?text=Hi%20GoHy%20Digitals"
+              href="https://wa.me/917799574077?text=Hi%20GoHy%20Digitals"
               target="_blank"
               rel="noopener noreferrer"
               className="text-secondary text-decoration-none hover-accent"

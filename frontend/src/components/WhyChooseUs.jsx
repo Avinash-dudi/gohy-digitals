@@ -1,8 +1,9 @@
 import React from 'react';
+import Reveal from './Reveal';
+import SectionEyebrow from './SectionEyebrow';
 
 /**
- * 4-Step Growth Framework & Approach — Inspired by Jathin Media
- * Replaces generic marketing copy with a structured, transparent agency methodology.
+ * 4-Step Growth Framework & Approach
  */
 export default function WhyChooseUs() {
   const steps = [
@@ -37,51 +38,49 @@ export default function WhyChooseUs() {
   ];
 
   return (
-    <section id="approach" className="py-5 position-relative">
+    <section id="approach" className="py-5 py-lg-6 position-relative" style={{ backgroundColor: 'var(--gohy-bg)' }}>
       <div className="container py-4">
         {/* Section Header */}
-        <div className="text-center mx-auto mb-5" style={{ maxWidth: '680px' }}>
-          <div className="d-inline-flex align-items-center gap-2 px-3 py-1 rounded-pill mb-3 border"
-               style={{ backgroundColor: 'var(--gohy-card)', borderColor: 'var(--gohy-border)' }}>
-            <i className="bi bi-diagram-3" style={{ color: 'var(--gohy-accent)' }}></i>
-            <span className="small fw-semibold text-uppercase" style={{ letterSpacing: '0.06em', fontSize: '0.78rem' }}>
-              How We Work
-            </span>
+        <Reveal>
+          <div className="text-center mx-auto mb-5" style={{ maxWidth: '680px' }}>
+            <SectionEyebrow label="How We Work" centered />
+
+            <h2 className="display-5 fw-extrabold mb-3" style={{ fontFamily: 'var(--font-heading)' }}>
+              Our 4-Step Growth Framework
+            </h2>
+
+            <p className="text-secondary leading-relaxed">
+              A structured, disciplined approach that turns digital opportunities into sustainable, measurable revenue.
+            </p>
           </div>
-
-          <h2 className="display-5 fw-extrabold mb-3" style={{ fontFamily: 'var(--font-heading)' }}>
-            Our 4-Step Growth Framework
-          </h2>
-
-          <p className="text-secondary leading-relaxed">
-            A structured, disciplined approach that turns digital opportunities into sustainable, measurable revenue.
-          </p>
-        </div>
+        </Reveal>
 
         {/* 4-Column Process Grid */}
         <div className="row g-4">
-          {steps.map((step) => (
+          {steps.map((step, idx) => (
             <div className="col-lg-3 col-sm-6" key={step.num}>
-              <div className="gohy-card h-100 p-4 rounded-4 d-flex flex-column justify-content-between position-relative">
-                <div>
-                  <div className="d-flex justify-content-between align-items-center mb-3">
-                    <span className="fw-extrabold display-6 font-monospace" style={{ color: 'var(--gohy-accent)', opacity: 0.85 }}>
-                      {step.num}
-                    </span>
-                    <span className="badge rounded-pill px-3 py-1 small" style={{ backgroundColor: 'var(--gohy-surface)', color: 'var(--gohy-text-secondary)', border: '1px solid var(--gohy-border)' }}>
-                      {step.badge}
-                    </span>
+              <Reveal delay={idx * 65} className="h-100">
+                <div className="gohy-card h-100 p-4 rounded-4 d-flex flex-column justify-content-between position-relative">
+                  <div>
+                    <div className="d-flex justify-content-between align-items-center mb-4">
+                      <span className="fw-extrabold display-6 font-monospace" style={{ color: 'var(--gohy-accent)', opacity: 0.9 }}>
+                        {step.num}
+                      </span>
+                      <span className="small text-uppercase fw-semibold text-secondary" style={{ fontSize: '0.7rem', letterSpacing: '0.08em' }}>
+                        {step.badge}
+                      </span>
+                    </div>
+
+                    <h3 className="h5 fw-bold mb-3" style={{ fontFamily: 'var(--font-heading)' }}>
+                      {step.title}
+                    </h3>
+
+                    <p className="text-secondary small leading-relaxed mb-0">
+                      {step.description}
+                    </p>
                   </div>
-
-                  <h3 className="h5 fw-bold mb-3" style={{ fontFamily: 'var(--font-heading)' }}>
-                    {step.title}
-                  </h3>
-
-                  <p className="text-secondary small leading-relaxed mb-0">
-                    {step.description}
-                  </p>
                 </div>
-              </div>
+              </Reveal>
             </div>
           ))}
         </div>

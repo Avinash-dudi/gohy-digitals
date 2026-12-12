@@ -5,6 +5,7 @@ import PageHeader from '../components/PageHeader';
 import { serviceDetailsData } from '../data/servicesData';
 import CTASection from '../components/CTASection';
 import NotFoundPage from './NotFoundPage';
+import Reveal from '../components/Reveal';
 
 /**
  * ServiceDetailPage Component (Dynamic Route: /services/:serviceSlug)
@@ -132,17 +133,19 @@ export default function ServiceDetailPage({ onOpenConsultation }) {
             <div className="row g-4">
               {features.map((feature, idx) => (
                 <div key={idx} className="col-lg-4 col-md-6">
-                  <div className="gohy-card h-100 p-4 rounded-4 border">
-                    <div className="feature-icon-wrapper mb-3" style={{ width: '48px', height: '48px' }}>
-                      <i className="bi bi-check2-circle text-accent fs-4" style={{ color: 'var(--gohy-accent)' }}></i>
+                  <Reveal delay={(idx % 3) * 65} className="h-100">
+                    <div className="gohy-card h-100 p-4 rounded-4 border">
+                      <div className="feature-icon-wrapper mb-3" style={{ width: '48px', height: '48px' }}>
+                        <i className="bi bi-check2-circle text-accent fs-4" style={{ color: 'var(--gohy-accent)' }}></i>
+                      </div>
+                      <h4 className="h5 fw-bold mb-2" style={{ fontFamily: 'var(--font-heading)' }}>
+                        {feature.title}
+                      </h4>
+                      <p className="text-secondary small mb-0 leading-relaxed">
+                        {feature.description}
+                      </p>
                     </div>
-                    <h4 className="h5 fw-bold mb-2" style={{ fontFamily: 'var(--font-heading)' }}>
-                      {feature.title}
-                    </h4>
-                    <p className="text-secondary small mb-0 leading-relaxed">
-                      {feature.description}
-                    </p>
-                  </div>
+                  </Reveal>
                 </div>
               ))}
             </div>
@@ -169,17 +172,19 @@ export default function ServiceDetailPage({ onOpenConsultation }) {
             <div className="row g-4">
               {process.map((step, sIdx) => (
                 <div key={sIdx} className="col-lg-3 col-md-6">
-                  <div className="gohy-card p-4 rounded-4 text-center h-100 position-relative border">
-                    <div className="step-circle mb-3 mx-auto" style={{ width: '48px', height: '48px', borderRadius: '50%', backgroundColor: 'var(--gohy-surface)', border: '1px solid var(--gohy-accent)', color: 'var(--gohy-accent)', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', fontWeight: 'bold' }}>
-                      {step.step}
+                  <Reveal delay={sIdx * 70} className="h-100">
+                    <div className="gohy-card p-4 rounded-4 text-center h-100 position-relative border">
+                      <div className="step-circle mb-3 mx-auto" style={{ width: '48px', height: '48px', borderRadius: '50%', backgroundColor: 'var(--gohy-surface)', border: '1px solid var(--gohy-accent)', color: 'var(--gohy-accent)', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', fontWeight: 'bold' }}>
+                        {step.step}
+                      </div>
+                      <h4 className="h5 fw-bold mb-2" style={{ fontFamily: 'var(--font-heading)' }}>
+                        {step.title}
+                      </h4>
+                      <p className="text-secondary small mb-0 leading-relaxed">
+                        {step.description}
+                      </p>
                     </div>
-                    <h4 className="h5 fw-bold mb-2" style={{ fontFamily: 'var(--font-heading)' }}>
-                      {step.title}
-                    </h4>
-                    <p className="text-secondary small mb-0 leading-relaxed">
-                      {step.description}
-                    </p>
-                  </div>
+                  </Reveal>
                 </div>
               ))}
             </div>

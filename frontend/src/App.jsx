@@ -21,24 +21,20 @@ import './App.css';
 
 /**
  * Root App Component
- * Provides Theme Switching, Global Consultation Modal State,
+ * Enforces dark agency theme, Global Consultation Modal State,
  * Scroll-To-Top on Navigation, and React Router multi-page architecture.
  */
 function App() {
-  const [theme, setTheme] = useState(() => {
-    return localStorage.getItem('gohy-theme') || 'dark';
-  });
-
   const [isConsultationOpen, setIsConsultationOpen] = useState(false);
 
   useEffect(() => {
-    document.documentElement.setAttribute('data-theme', theme);
-    localStorage.setItem('gohy-theme', theme);
-  }, [theme]);
-
-  const toggleTheme = () => {
-    setTheme((prevTheme) => (prevTheme === 'dark' ? 'light' : 'dark'));
-  };
+    document.documentElement.setAttribute('data-theme', 'dark');
+    try {
+      localStorage.removeItem('gohy-theme');
+    } catch {
+      // Ignore storage access issues
+    }
+  }, []);
 
   const openConsultation = () => setIsConsultationOpen(true);
   const closeConsultation = () => setIsConsultationOpen(false);
@@ -49,14 +45,10 @@ function App() {
       <ScrollToTop />
 
       {/* Global Navigation Bar */}
-      <Navbar
-        theme={theme}
-        toggleTheme={toggleTheme}
-        onOpenConsultation={openConsultation}
-      />
+      <Navbar onOpenConsultation={openConsultation} />
 
       {/* Main Multi-Page Route Outlet */}
-      <main className="main-content flex-grow-1 pt-5">
+      <main className="main-content flex-grow-1">
         <Routes>
           {/* 1. Home */}
           <Route path="/" element={<HomePage onOpenConsultation={openConsultation} />} />
@@ -92,10 +84,10 @@ function App() {
       {/* Global Footer */}
       <Footer onOpenConsultation={openConsultation} />
 
-      {/* Floating WhatsApp Quick Action Button (+91 96187 90401) */}
+      {/* Floating WhatsApp Quick Action Button (+91 77995 74077) */}
       <FloatingWhatsApp />
 
-      {/* Global Consultation Modal (Preserving full functional logic) */}
+      {/* Global Consultation Modal */}
       <ConsultationModal
         isOpen={isConsultationOpen}
         onClose={closeConsultation}

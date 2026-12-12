@@ -3,6 +3,7 @@ import { usePageMeta } from '../hooks/usePageMeta';
 import PageHeader from '../components/PageHeader';
 import { techStackData } from '../data/techStackData';
 import CTASection from '../components/CTASection';
+import Reveal from '../components/Reveal';
 
 /**
  * TechnologiesPage Component (Route: /technologies)
@@ -45,7 +46,7 @@ export default function TechnologiesPage({ onOpenConsultation }) {
           {techStackData
             .filter((group) => group.category === activeTab)
             .map((group, groupIdx) => (
-              <div key={groupIdx} className="active-category-container">
+              <div key={`${activeTab}-${groupIdx}`} className="active-category-container card-filter-enter">
                 <div className="text-center mb-4">
                   <div className="d-inline-flex align-items-center gap-2 mb-2">
                     <i className={`bi ${group.icon || 'bi-stack'} text-accent fs-3`}></i>
@@ -59,13 +60,15 @@ export default function TechnologiesPage({ onOpenConsultation }) {
                 <div className="row g-3">
                   {(group.skills || group.technologies || []).map((tech, techIdx) => (
                     <div key={techIdx} className="col-lg-3 col-md-4 col-sm-6">
-                      <div className="gohy-card p-3 rounded-3 text-center h-100 d-flex flex-column align-items-center justify-content-center tech-card-item">
-                        <div className="tech-icon-box mb-2">
-                          <i className="bi bi-cpu text-accent fs-4"></i>
+                      <Reveal delay={(techIdx % 4) * 50} className="h-100">
+                        <div className="gohy-card p-3 rounded-3 text-center h-100 d-flex flex-column align-items-center justify-content-center tech-card-item">
+                          <div className="tech-icon-box mb-2">
+                            <i className="bi bi-cpu text-accent fs-4"></i>
+                          </div>
+                          <div className="fw-semibold small">{tech}</div>
+                          <span className="badge gohy-badge-subtle extra-small mt-1">Verified Tool</span>
                         </div>
-                        <div className="fw-semibold small">{tech}</div>
-                        <span className="badge gohy-badge-subtle extra-small mt-1">Verified Tool</span>
-                      </div>
+                      </Reveal>
                     </div>
                   ))}
                 </div>
@@ -105,9 +108,9 @@ export default function TechnologiesPage({ onOpenConsultation }) {
               <div className="col-lg-6">
                 <div className="code-window p-3 rounded-3 shadow-lg">
                   <div className="code-window-header d-flex align-items-center gap-2 pb-2 mb-3 border-bottom border-secondary border-opacity-25">
-                    <span className="window-dot red"></span>
-                    <span className="window-dot yellow"></span>
-                    <span className="window-dot green"></span>
+                    <span className="window-dot dot-red"></span>
+                    <span className="window-dot dot-yellow"></span>
+                    <span className="window-dot dot-green"></span>
                     <span className="small text-muted font-monospace ms-2">production-build.js</span>
                   </div>
                   <pre className="text-success small mb-0 font-monospace">

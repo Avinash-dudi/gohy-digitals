@@ -1,5 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
+import SectionEyebrow from './SectionEyebrow';
 
 /**
  * Reusable PageHeader component for consistent multi-page hero banners
@@ -7,7 +8,7 @@ import { Link } from 'react-router-dom';
 export default function PageHeader({ badge, title, subtitle, breadcrumbs = [] }) {
   return (
     <section className="page-header-section position-relative py-5 overflow-hidden">
-      <div className="container py-4">
+      <div className="container py-4 position-relative z-1">
         {/* Breadcrumb Navigation */}
         <nav aria-label="breadcrumb" className="mb-3">
           <ol className="breadcrumb mb-0">
@@ -33,13 +34,8 @@ export default function PageHeader({ badge, title, subtitle, breadcrumbs = [] })
           </ol>
         </nav>
 
-        {/* Badge & Title */}
-        {badge && (
-          <div className="d-inline-flex align-items-center gap-2 px-3 py-1 rounded-pill gohy-badge mb-3">
-            <span className="badge-pulse"></span>
-            <span className="small fw-semibold text-uppercase tracking-wider">{badge}</span>
-          </div>
-        )}
+        {/* Minimalist Eyebrow & Title */}
+        {badge && <SectionEyebrow label={badge} className="mb-3" />}
         <h1 className="display-4 fw-bold mb-3 page-header-title">{title}</h1>
         {subtitle && (
           <p className="lead text-secondary max-w-750 mb-0">

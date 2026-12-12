@@ -2,16 +2,16 @@ import React, { useState, useEffect } from 'react';
 import { NavLink, Link, useLocation } from 'react-router-dom';
 
 /**
- * Modern Agency Navbar — Jathin Media Reference Architecture
+ * Modern Agency Navbar — Dark Mode Agency Header
  * Features sticky blur backdrop, comprehensive service dropdowns (10 Marketing + 8 Web),
- * active link indicators, theme toggle, and prominent "Book Free Audit" CTA.
+ * active link indicators, mobile hamburger menu, and prominent "Book Free Audit" CTA.
  */
-export default function Navbar({ theme, toggleTheme, onOpenConsultation }) {
+export default function Navbar({ onOpenConsultation }) {
   const [isNavCollapsed, setIsNavCollapsed] = useState(true);
   const location = useLocation();
 
   const toggleNavbar = () => {
-    setIsNavCollapsed(!isNavCollapsed);
+    setIsNavCollapsed((prev) => !prev);
   };
 
   const closeNav = () => {
@@ -24,13 +24,9 @@ export default function Navbar({ theme, toggleTheme, onOpenConsultation }) {
     }
   };
 
-  // Close dropdowns and collapse menu on route change
   useEffect(() => {
     closeNav();
   }, [location.pathname]);
-
-  const isDark = theme === 'dark';
-  const toggleLabel = isDark ? 'Switch to light mode' : 'Switch to dark mode';
 
   const handleAuditClick = (e) => {
     closeNav();
@@ -65,28 +61,17 @@ export default function Navbar({ theme, toggleTheme, onOpenConsultation }) {
             </span>
           </Link>
 
-          {/* Mobile Header Controls (Theme Toggle + Hamburger) */}
-          <div className="d-flex align-items-center gap-2 d-lg-none">
-            <button
-              type="button"
-              className="btn btn-theme-toggle"
-              onClick={toggleTheme}
-              aria-label={toggleLabel}
-              title={toggleLabel}
-            >
-              <i className={`bi ${isDark ? 'bi-sun-fill text-warning' : 'bi-moon-stars-fill'}`}></i>
-            </button>
-            <button
-              className="navbar-toggler custom-toggler text-light"
-              type="button"
-              onClick={toggleNavbar}
-              aria-controls="navbarContent"
-              aria-expanded={!isNavCollapsed}
-              aria-label="Toggle navigation"
-            >
-              <i className={`bi ${isNavCollapsed ? 'bi-list' : 'bi-x-lg'} fs-4 text-light`}></i>
-            </button>
-          </div>
+          {/* Mobile Hamburger Button */}
+          <button
+            className="navbar-toggler custom-toggler d-lg-none"
+            type="button"
+            onClick={toggleNavbar}
+            aria-controls="navbarContent"
+            aria-expanded={!isNavCollapsed}
+            aria-label="Toggle navigation"
+          >
+            <i className={`bi ${isNavCollapsed ? 'bi-list' : 'bi-x-lg'} fs-4`}></i>
+          </button>
 
           {/* Navbar Links & Actions */}
           <div className={`collapse navbar-collapse ${!isNavCollapsed ? 'show' : ''}`} id="navbarContent">
@@ -116,15 +101,14 @@ export default function Navbar({ theme, toggleTheme, onOpenConsultation }) {
 
               {/* 3. Digital Marketing Services (10 Services Dropdown) */}
               <li className="nav-item dropdown">
-                <a
-                  className={`nav-link custom-nav-link dropdown-toggle ${isMarketingActive ? 'active' : ''}`}
-                  href="#"
-                  role="button"
+                <button
+                  type="button"
+                  className={`nav-link custom-nav-link dropdown-toggle bg-transparent border-0 w-100 text-start ${isMarketingActive ? 'active' : ''}`}
                   data-bs-toggle="dropdown"
                   aria-expanded="false"
                 >
                   Digital Marketing Services
-                </a>
+                </button>
                 <ul className="dropdown-menu gohy-dropdown-menu shadow-lg">
                   <li>
                     <NavLink className="dropdown-item fw-semibold" to="/digital-marketing-services" onClick={closeNav}>
@@ -187,15 +171,14 @@ export default function Navbar({ theme, toggleTheme, onOpenConsultation }) {
 
               {/* 4. Web Services (8 Services Dropdown) */}
               <li className="nav-item dropdown">
-                <a
-                  className={`nav-link custom-nav-link dropdown-toggle ${isWebActive ? 'active' : ''}`}
-                  href="#"
-                  role="button"
+                <button
+                  type="button"
+                  className={`nav-link custom-nav-link dropdown-toggle bg-transparent border-0 w-100 text-start ${isWebActive ? 'active' : ''}`}
                   data-bs-toggle="dropdown"
                   aria-expanded="false"
                 >
                   Web Services
-                </a>
+                </button>
                 <ul className="dropdown-menu gohy-dropdown-menu shadow-lg">
                   <li>
                     <NavLink className="dropdown-item fw-semibold" to="/web-services" onClick={closeNav}>
@@ -269,20 +252,11 @@ export default function Navbar({ theme, toggleTheme, onOpenConsultation }) {
               </li>
             </ul>
 
-            {/* Desktop Actions (Theme Toggle + Prominent "Book Free Audit" CTA) */}
-            <div className="d-flex align-items-center gap-3">
+            {/* Desktop Action CTA */}
+            <div className="d-none d-lg-flex align-items-center">
               <button
                 type="button"
-                className="btn btn-theme-toggle d-none d-lg-flex"
-                onClick={toggleTheme}
-                aria-label={toggleLabel}
-                title={toggleLabel}
-              >
-                <i className={`bi ${isDark ? 'bi-sun-fill text-warning' : 'bi-moon-stars-fill'}`}></i>
-              </button>
-              <button
-                type="button"
-                className="btn btn-gohy-primary rounded-pill px-4 py-2 fw-bold text-nowrap d-none d-lg-inline-flex align-items-center gap-2"
+                className="btn btn-gohy-primary rounded-pill px-4 py-2 fw-bold text-nowrap d-inline-flex align-items-center gap-2"
                 onClick={handleAuditClick}
               >
                 <span>Book a Free Marketing Audit</span>
@@ -291,7 +265,7 @@ export default function Navbar({ theme, toggleTheme, onOpenConsultation }) {
             </div>
 
             {/* Mobile "Book a Free Marketing Audit" Button */}
-            <div className="d-lg-none mt-3 pt-3 border-top">
+            <div className="d-lg-none mt-3 pt-3 border-top" style={{ borderColor: 'var(--gohy-border)' }}>
               <button
                 type="button"
                 className="btn btn-gohy-primary rounded-pill w-100 py-2 fw-bold d-flex align-items-center justify-content-center gap-2"
